@@ -969,6 +969,11 @@ html.editing .frame .temp{display:block}
 .pb-sec ul{margin:0 0 12px;padding-left:20px;max-width:68ch;list-style:disc}
 .pb-sec li{margin:2px 0}
 @media (max-width:860px){.pb-read{grid-template-columns:1fr}.pb-toc{position:static}}
+
+.roll-cam{display:flex;align-items:center;gap:12px;margin-top:12px}
+.roll-cam img{width:54px;height:54px;object-fit:contain;background:#fff;border:1.5px solid var(--dark);padding:4px}
+.roll-cam span{font-size:13px;line-height:1.35}
+.roll-cam small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
 </style>
 </head>
 <body>
@@ -1360,6 +1365,7 @@ html.editing .frame .temp{display:block}
           <span class="eyebrow" id="rollEyebrow"></span>
           <div class="roll-title" id="rollTitle"></div>
           <div class="roll-sub" id="rollSub"></div>
+          <div class="roll-cam" id="rollCam" hidden></div>
         </div>
         <div class="roll-actions">
           <button class="btn btn-solid" type="button" id="rollZip"><span class="vi">Tải cả cuộn (.zip)</span><span class="en">Download roll (.zip)</span></button>
@@ -2446,6 +2452,11 @@ addEventListener('scroll', navSolid, {passive:true}); navSolid();
    VV: mã hóa ảnh film và sổ chiến thuật (AES-GCM 256, khóa từ PBKDF2-SHA256), nén zip.
    Dùng chung cho index.html và desk.html. Chạy hoàn toàn trên trình duyệt.
    ========================================================= */
+/* Loại máy, film của từng cuộn. Ảnh sản phẩm nằm trong films/assets/. */
+const VV_CAMS = {
+  ultramax: { vi:'Film Kodak UltraMax 400 (35mm, 36 kiểu)', en:'Kodak UltraMax 400 film (35mm, 36 exp.)', short:'Kodak UltraMax 400', img:'films/assets/kodak-ultramax-400.png' },
+  disposable: { vi:'Máy ảnh dùng một lần Kodak', en:'Kodak disposable camera', short:'Kodak disposable', img:'films/assets/kodak-disposable.png' }
+};
 const VV = (() => {
   const enc = new TextEncoder(), dec = new TextDecoder();
   const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s) };
@@ -2599,7 +2610,7 @@ function arcCardHtml(d, idx){
       <span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
       <div class="arc-title">“${vvEsc(d.title)}”</div>
       ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
-      <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}</span></div>
+      <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}${VV_CAMS[d.camera] ? ', ' + VV_CAMS[d.camera].short : ''}</span></div>
       ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
       <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>
     </div></article>`;
@@ -2638,7 +2649,7 @@ function arcSide(d, el){
   el.innerHTML = `<span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
     <div class="roll-title">“${vvEsc(d.title)}”</div>
     ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
-    <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}</span></div>
+    <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}${VV_CAMS[d.camera] ? ', ' + VV_CAMS[d.camera].short : ''}</span></div>
     ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
     <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>`;
 }
@@ -2681,6 +2692,9 @@ async function showRoll(man){
   $('#rollEyebrow').textContent = 'Film ID ' + man.id;
   $('#rollTitle').innerHTML = man.guest ? T(`Cuộn film của ${vvEsc(man.guest)}`, `${vvEsc(man.guest)}'s roll`) : T('Cuộn film của bạn', 'Your roll');
   $('#rollSub').innerHTML = [T(`${man.photos.length} khung hình`, `${man.photos.length} frames`), man.month ? fmtMonth(man.month) : '', man.tour ? 'Tour ' + vvEsc(man.tour) : ''].filter(Boolean).join(', ');
+  const cam = VV_CAMS[man.cam];
+  $('#rollCam').hidden = !cam;
+  $('#rollCam').innerHTML = cam ? `<img src="${cam.img}" alt=""><span><small>${T('Máy, film', 'Camera, film')}</small>${T(cam.vi, cam.en)}</span>` : '';
   $('#rollGrid').innerHTML = FILM.items.map((p, i) => `<button class="shot loading" type="button" data-i="${i}" aria-label="Photo #${p.n}"><img alt=""><span class="vno">#${p.n}</span></button>`).join('');
   $('#roll').hidden = false; $('#fbBox').hidden = false;
   let sent = false; try{ sent = !!localStorage.getItem('vv-fb-' + man.id) }catch(e){}
@@ -2773,7 +2787,7 @@ function rollSide(p, el){
     try{
       const res = await wixInsert('Archive', { title, filmId: FILM.id, photoNo: p.n, file: p.f, key: p.k, w: p.w, h: p.h,
         location: el.querySelector('#sPlace').value.trim(), author, month: man.month || '', tour: man.tour || '',
-        caption: el.querySelector('#sCap').value.trim(), hidden: false, lang: document.documentElement.dataset.lang || 'vi' });
+        caption: el.querySelector('#sCap').value.trim(), camera: man.cam || '', hidden: false, lang: document.documentElement.dataset.lang || 'vi' });
       const id = res.dataItem.id; FILM.shared[p.n] = id; markShared();
       el.querySelector('#shareForm').hidden = true; showState();
       const d = { ...res.dataItem.data, id, thumbUrl: p.thumbUrl, full: p.full, alt: title };
