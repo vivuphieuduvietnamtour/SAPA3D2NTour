@@ -275,7 +275,7 @@ $('#mkFilm').onclick = async () => {
     out = { id, accessCode, zip: VV.zip(zipFiles), n: files.length };
     const link = SITE + '?film=' + id + '#film';
     $('#oId').textContent = id; $('#oCode').textContent = accessCode; $('#oN').textContent = files.length;
-    $('#oMsg').value = `Your Sa Pa Film is Ready!\nCuộn film Sa Pa của bạn đã tráng xong.\n\nXem và tải ảnh tại: ${link}\nFilm ID: ${id}\nMã truy cập: ${accessCode}\n\nBạn có thể giữ ảnh ở chế độ riêng tư, hoặc chọn vài tấm để chia sẻ lên Film Memory Archive của vivuphieudu.\n\n---\nView and download your photos: ${link}\nFilm ID: ${id}\nAccess code: ${accessCode}`;
+    $('#oMsg').value = `Your Sa Pa Film is Ready!\nCuộn film Sa Pa của bạn đã tráng xong.\n\nXem và tải ảnh tại: ${link}\nFilm ID: ${id}\nMã truy cập: ${accessCode}\n\nBạn có thể giữ ảnh ở chế độ riêng tư, hoặc chọn vài tấm để chia sẻ lên kho ảnh chung của vivuphieudu (mục Ảnh khách).\n\n---\nView and download your photos: ${link}\nFilm ID: ${id}\nAccess code: ${accessCode}`;
     $('#filmOut').hidden = false; $('#filmOut').scrollIntoView({ behavior:'smooth', block:'start' });
   }catch(err){ console.error(err); $('#mkErr').textContent = 'Không xử lý được ảnh: ' + err.message }
   btn.disabled = false;

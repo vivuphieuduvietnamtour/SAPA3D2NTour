@@ -1224,8 +1224,8 @@ html.editing .frame .temp{display:block}
   <div class="wrap">
     <header class="sec-head">
       <div class="rv">
-        <div class="sec-num"><span>06</span><span class="eyebrow">Film Memory Archive</span></div>
-        <h2>Shot by Our Travellers</h2>
+        <div class="sec-num"><span>06</span><span class="eyebrow"><span class="vi">Kho ảnh film</span><span class="en">Film Memory Archive</span></span></div>
+        <h2><span class="vi">Sa Pa qua ống kính của khách</span><span class="en">Shot by Our Travellers</span></h2>
       </div>
       <p class="lede rv" style="--d:80ms">
         <span class="vi">Những khung hình do chính khách của vivuphieudu chụp bằng máy film trong chuyến đi, kèm vài dòng cảm nghĩ của người chụp. Mỗi tấm ở đây đều do khách tự chọn chia sẻ.</span>
@@ -1334,7 +1334,7 @@ html.editing .frame .temp{display:block}
   <div class="wrap">
     <header class="sec-head">
       <div class="rv">
-        <div class="sec-num"><span>08</span><span class="eyebrow">Developed Film</span></div>
+        <div class="sec-num"><span>08</span><span class="eyebrow"><span class="vi">Film đã tráng</span><span class="en">Developed Film</span></span></div>
         <h2><span class="vi">Film của bạn đã tráng xong</span><span class="en">Your Sa Pa Film is Ready</span></h2>
       </div>
       <p class="lede rv" style="--d:80ms">
@@ -1348,11 +1348,11 @@ html.editing .frame .temp{display:block}
         <li><div><b><span class="vi">Nhận tin nhắn</span><span class="en">Get the message</span></b><span class="d"><span class="vi">"Your Sa Pa Film is Ready!" kèm Film ID và mã truy cập.</span><span class="en">"Your Sa Pa Film is Ready!" with your Film ID and access code.</span></span></div></li>
         <li><div><b><span class="vi">Mở cuộn film</span><span class="en">Open your roll</span></b><span class="d"><span class="vi">Nhập Film ID và mã vào ô bên cạnh để xem toàn bộ ảnh.</span><span class="en">Enter the Film ID and code to see every frame.</span></span></div></li>
         <li><div><b><span class="vi">Tải ảnh về</span><span class="en">Download</span></b><span class="d"><span class="vi">Tải từng tấm hoặc cả cuộn trong một file .zip.</span><span class="en">Save single frames or the whole roll as one .zip file.</span></span></div></li>
-        <li><div><b><span class="vi">Chọn ảnh chia sẻ</span><span class="en">Choose what to share</span></b><span class="d"><span class="vi">Mỗi tấm có hai lựa chọn: Keep Private hoặc Share to Archive. Ảnh chia sẻ sẽ hiện ở mục Shot by Our Travellers.</span><span class="en">Each frame has two options: Keep Private or Share to Archive. Shared frames appear in Shot by Our Travellers.</span></span></div></li>
+        <li><div><b><span class="vi">Chọn ảnh chia sẻ</span><span class="en">Choose what to share</span></b><span class="d"><span class="vi">Mỗi tấm có hai lựa chọn: Giữ riêng tư hoặc Chia sẻ lên kho ảnh. Ảnh chia sẻ sẽ hiện ở mục Ảnh khách.</span><span class="en">Each frame has two options: Keep Private or Share to Archive. Shared frames appear in Shot by Our Travellers.</span></span></div></li>
       </ol>
 
       <form class="form film-form rv" id="filmForm" novalidate>
-        <div class="eyebrow">Your Sa Pa Film</div>
+        <div class="eyebrow"><span class="vi">Cuộn film Sa Pa của bạn</span><span class="en">Your Sa Pa Film</span></div>
         <h3><span class="vi">Mở cuộn film</span><span class="en">Open your roll</span></h3>
         <div class="fld">
           <label for="fFilmId">Film ID</label>
@@ -1389,7 +1389,7 @@ html.editing .frame .temp{display:block}
       <div class="fb-intro">
         <span class="eyebrow"><span class="vi">Góp ý riêng cho team</span><span class="en">Private feedback</span></span>
         <div class="roll-title"><span class="vi">Chuyến đi của bạn thế nào?</span><span class="en">How was your trip?</span></div>
-        <p class="lede"><span class="vi">Phần này không hiện trên web. Chỉ team vivuphieudu đọc để làm tour tốt hơn. Cảm nghĩ muốn đăng công khai, bạn viết kèm ảnh khi chọn Share to Archive.</span><span class="en">This part is never shown on the site. Only our team reads it to improve the tour. To share your thoughts publicly, add them to a photo when you choose Share to Archive.</span></p>
+        <p class="lede"><span class="vi">Phần này không hiện trên web. Chỉ team vivuphieudu đọc để làm tour tốt hơn. Cảm nghĩ muốn đăng công khai, bạn viết kèm ảnh khi chọn Chia sẻ lên kho ảnh.</span><span class="en">This part is never shown on the site. Only our team reads it to improve the tour. To share your thoughts publicly, add them to a photo when you choose Share to Archive.</span></p>
       </div>
       <form class="fb-form" id="fbForm" novalidate>
         <div class="vv-fld">
@@ -2612,7 +2612,7 @@ const fullLoader = (path, key) => { let p = null; return () => p || (p = decrypt
    SHOT BY OUR TRAVELLERS
    ========================================================= */
 const ARC = { items:[], shown:0, PAGE:12 };
-const arcEmpty = () => `<div class="arc-empty"><b>${T('Chưa có ảnh nào được chia sẻ', 'No shared photos yet')}</b>${T('Khi khách mở cuộn film của mình và chọn Share to Archive, ảnh sẽ hiện ở đây.', 'When travellers open their roll and choose Share to Archive, their photos will appear here.')}</div>`;
+const arcEmpty = () => `<div class="arc-empty"><b>${T('Chưa có ảnh nào được chia sẻ', 'No shared photos yet')}</b>${T('Khi khách mở cuộn film của mình và chọn Chia sẻ lên kho ảnh, ảnh sẽ hiện ở đây.', 'When travellers open their roll and choose Share to Archive, their photos will appear here.')}</div>`;
 function arcCardHtml(d, idx){
   return `<article class="arc-card" data-i="${idx}">
     <button class="arc-ph" type="button" data-i="${idx}" style="aspect-ratio:${d.w || 3}/${d.h || 2}" aria-label="${vvEsc(d.title)}"><img alt="${vvEsc(d.title)}"></button>
@@ -2761,8 +2761,8 @@ function rollSide(p, el){
     <div class="roll-title">${T('Khung hình', 'Frame')} #${p.n}</div>
     <a class="vv-link" id="lbDl" href="#" download="vivuphieudu_${FILM.id}_${String(p.n).padStart(2, '0')}.jpg">${T('Tải ảnh này', 'Download this photo')}</a>
     <div class="vseg" role="group" aria-label="Privacy">
-      <button type="button" data-c="private" aria-pressed="${choice === 'private'}">Keep Private</button>
-      <button type="button" data-c="share" aria-pressed="${choice === 'share'}">Share to Archive</button>
+      <button type="button" data-c="private" aria-pressed="${choice === 'private'}">${T('Giữ riêng tư', 'Keep Private')}</button>
+      <button type="button" data-c="share" aria-pressed="${choice === 'share'}">${T('Chia sẻ lên kho ảnh', 'Share to Archive')}</button>
     </div>
     <div class="vv-msg" id="shareState"></div>
     <form class="share-form" id="shareForm" novalidate ${choice === 'share' && !shared ? '' : 'hidden'}>
@@ -2771,14 +2771,14 @@ function rollSide(p, el){
       <div class="vv-fld"><label for="sAuthor">${T('Người chụp (tên hiển thị)', 'Taken by (display name)')}</label><input id="sAuthor" maxlength="40" value="${vvEsc(man.guest || '')}"></div>
       <div class="vv-fld"><label for="sCap">${T('Cảm nghĩ của bạn về khoảnh khắc này', 'Your thoughts on this moment')}</label><textarea id="sCap" maxlength="300"></textarea></div>
       <label class="vv-check"><input type="checkbox" id="sOk"><span>${T('Tôi đồng ý đăng ảnh này công khai trên web của vivuphieudu, và những người xuất hiện trong ảnh đều đã đồng ý.', 'I agree to publish this photo on the vivuphieudu website, and everyone in the photo has agreed.')}</span></label>
-      <button class="btn btn-solid" type="submit" id="sBtn">${T('Đăng lên Archive', 'Post to Archive')}</button>
+      <button class="btn btn-solid" type="submit" id="sBtn">${T('Đăng lên kho ảnh', 'Post to Archive')}</button>
       <div class="vv-msg" id="sMsg" aria-live="polite"></div>
     </form>`;
   p.full().then(u => { const a = el.querySelector('#lbDl'); if (a) a.href = u }).catch(() => {});
   el.querySelector('#lbDl').addEventListener('click', ev => { if (ev.currentTarget.getAttribute('href') === '#') ev.preventDefault() });
   const state = el.querySelector('#shareState');
   const showState = () => {
-    if (FILM.shared[p.n]) state.innerHTML = `${T('Ảnh này đã có trên Archive.', 'This photo is on the Archive.')} <a class="vv-link" href="${fbUrl(FILM.shared[p.n])}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a><br><span style="font-weight:300">${T('Muốn gỡ ảnh, nhắn team qua Zalo.', 'To remove it, message us on Zalo.')}</span>`;
+    if (FILM.shared[p.n]) state.innerHTML = `${T('Ảnh này đã có trong kho ảnh.', 'This photo is on the Archive.')} <a class="vv-link" href="${fbUrl(FILM.shared[p.n])}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a><br><span style="font-weight:300">${T('Muốn gỡ ảnh, nhắn team qua Zalo.', 'To remove it, message us on Zalo.')}</span>`;
     else if (!CONFIG.wixClientId && (FILM.choice[p.n] === 'share')) state.innerHTML = T('Tính năng chia sẻ đang được kết nối, bạn quay lại sau nhé.', 'Sharing is being set up, please come back later.');
     else state.textContent = '';
   };
