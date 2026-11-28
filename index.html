@@ -892,7 +892,9 @@ html.editing .frame .temp{display:block}
 .film-form .vhint{font-size:12px;line-height:1.55;color:var(--ink-2);margin-top:14px}
 
 .vroll{margin-top:clamp(40px,6vw,72px)}
-.roll-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1.5px solid var(--dark);padding-bottom:16px;margin-bottom:20px}
+.roll-head{display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;border-bottom:1.5px solid var(--dark);padding:8px 0 28px;margin-bottom:22px}
+.roll-head.nocam{grid-template-columns:minmax(0,1fr)}
+@media (max-width:720px){.roll-head{grid-template-columns:1fr;gap:12px}}
 .roll-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;color:var(--dark);margin:6px 0 0}
 .roll-sub{font-size:12.5px;color:var(--ink-2);margin-top:8px}
 .roll-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -970,10 +972,17 @@ html.editing .frame .temp{display:block}
 .pb-sec li{margin:2px 0}
 @media (max-width:860px){.pb-read{grid-template-columns:1fr}.pb-toc{position:static}}
 
-.roll-cam{display:flex;align-items:center;gap:12px;margin-top:12px}
-.roll-cam img{width:54px;height:54px;object-fit:contain;background:#fff;border:1.5px solid var(--dark);padding:4px}
-.roll-cam span{font-size:13px;line-height:1.35}
-.roll-cam small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.roll-cam{position:relative;margin:0;display:grid;justify-items:center;gap:14px;padding:10px 0}
+.roll-cam[hidden]{display:none}
+.roll-cam::before{content:"";position:absolute;left:50%;top:44%;width:min(300px,90%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(235,255,168,1),rgba(235,255,168,0))}
+.roll-cam img{position:relative;width:auto;height:auto;max-width:min(300px,100%);max-height:290px;filter:drop-shadow(0 24px 22px rgba(10,51,35,.26));transform:rotate(-6deg);animation:camIn .8s var(--ease-out,cubic-bezier(.23,1,.32,1)) both}
+.roll-cam.wide img{max-height:200px;transform:rotate(-4deg)}
+@keyframes camIn{from{opacity:0;transform:rotate(-14deg) translateY(18px) scale(.94)}}
+.roll-cam figcaption{position:relative;font-family:var(--cond);font-weight:500;font-size:10.4px;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--midnight)}
+@media (max-width:720px){.roll-cam img{max-height:210px}.roll-cam.wide img{max-height:150px}}
+@media (prefers-reduced-motion:reduce){.roll-cam img{animation:none}}
+.roll-thanks{font-size:14.5px;line-height:1.75;max-width:58ch;margin:16px 0 20px}
+.roll-thanks b{font-family:var(--serif);font-weight:400;font-size:1.3em;color:var(--dark)}
 </style>
 </head>
 <body>
@@ -1360,16 +1369,17 @@ html.editing .frame .temp{display:block}
     </div>
 
     <div class="vroll" id="roll" hidden>
-      <div class="roll-head">
-        <div>
+      <div class="roll-head" id="rollHead">
+        <figure class="roll-cam" id="rollCam" hidden></figure>
+        <div class="roll-info">
           <span class="eyebrow" id="rollEyebrow"></span>
           <div class="roll-title" id="rollTitle"></div>
           <div class="roll-sub" id="rollSub"></div>
-          <div class="roll-cam" id="rollCam" hidden></div>
-        </div>
+          <p class="roll-thanks" id="rollThanks"></p>
         <div class="roll-actions">
           <button class="btn btn-solid" type="button" id="rollZip"><span class="vi">Tải cả cuộn (.zip)</span><span class="en">Download roll (.zip)</span></button>
           <button class="btn btn-ghost" type="button" id="rollLock"><span class="vi">Đóng cuộn</span><span class="en">Close roll</span></button>
+        </div>
         </div>
       </div>
       <div class="roll-grid" id="rollGrid"></div>
@@ -2455,7 +2465,7 @@ addEventListener('scroll', navSolid, {passive:true}); navSolid();
 /* Loại máy, film của từng cuộn. Ảnh sản phẩm nằm trong films/assets/. */
 const VV_CAMS = {
   ultramax: { vi:'Film Kodak UltraMax 400 (35mm, 36 kiểu)', en:'Kodak UltraMax 400 film (35mm, 36 exp.)', short:'Kodak UltraMax 400', img:'films/assets/kodak-ultramax-400.png' },
-  disposable: { vi:'Máy ảnh dùng một lần Kodak', en:'Kodak disposable camera', short:'Kodak disposable', img:'films/assets/kodak-disposable.png' }
+  disposable: { vi:'Máy ảnh dùng một lần Kodak', en:'Kodak disposable camera', short:'Kodak disposable', img:'films/assets/kodak-disposable.png', wide:true }
 };
 const VV = (() => {
   const enc = new TextEncoder(), dec = new TextDecoder();
@@ -2693,8 +2703,13 @@ async function showRoll(man){
   $('#rollTitle').innerHTML = man.guest ? T(`Cuộn film của ${vvEsc(man.guest)}`, `${vvEsc(man.guest)}'s roll`) : T('Cuộn film của bạn', 'Your roll');
   $('#rollSub').innerHTML = [T(`${man.photos.length} khung hình`, `${man.photos.length} frames`), man.month ? fmtMonth(man.month) : '', man.tour ? 'Tour ' + vvEsc(man.tour) : ''].filter(Boolean).join(', ');
   const cam = VV_CAMS[man.cam];
-  $('#rollCam').hidden = !cam;
-  $('#rollCam').innerHTML = cam ? `<img src="${cam.img}" alt=""><span><small>${T('Máy, film', 'Camera, film')}</small>${T(cam.vi, cam.en)}</span>` : '';
+  $('#rollCam').hidden = !cam; $('#rollHead').classList.toggle('nocam', !cam);
+  $('#rollCam').classList.toggle('wide', !!(cam && cam.wide));
+  $('#rollCam').innerHTML = cam ? `<img src="${cam.img}" alt="${vvEsc(cam.short)}"><figcaption>${T(cam.vi, cam.en)}</figcaption>` : '';
+  const n = man.photos.length;
+  $('#rollThanks').innerHTML = T(
+    `<b>Cảm ơn bạn đã đồng hành cùng vivuphieudu's tour.</b><br>${n} khung hình dưới đây là Sa Pa qua chính góc máy của bạn: những buổi sáng mây mù, bữa ăn bên bếp lửa và những người bạn cùng đoàn. Mong cuộn film này giữ giúp bạn chuyến đi thật lâu. Hẹn gặp lại bạn ở hành trình tiếp theo!`,
+    `<b>Thank you for travelling with vivuphieudu's tour.</b><br>The ${n} frames below are Sa Pa through your own lens: misty mornings, meals by the fire and the friends you made on the road. We hope this roll keeps the trip with you for a long time. See you on the next journey!`);
   $('#rollGrid').innerHTML = FILM.items.map((p, i) => `<button class="shot loading" type="button" data-i="${i}" aria-label="Photo #${p.n}"><img alt=""><span class="vno">#${p.n}</span></button>`).join('');
   $('#roll').hidden = false; $('#fbBox').hidden = false;
   let sent = false; try{ sent = !!localStorage.getItem('vv-fb-' + man.id) }catch(e){}
