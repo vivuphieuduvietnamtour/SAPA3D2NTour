@@ -983,6 +983,10 @@ html.editing .frame .temp{display:block}
 @media (prefers-reduced-motion:reduce){.roll-cam img{animation:none}}
 .roll-thanks{font-size:14.5px;line-height:1.75;max-width:58ch;margin:16px 0 20px}
 .roll-thanks b{font-family:var(--serif);font-weight:400;font-size:1.3em;color:var(--dark)}
+
+.arc-map{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,51,35,.35);text-underline-offset:3px;transition:color .2s ease,text-decoration-color .2s ease}
+@media (hover:hover) and (pointer:fine){.arc-map:hover{color:var(--dark);text-decoration-color:currentColor}}
+.arc-map::after{content:"\2197";display:inline-block;margin-left:4px;font-size:.85em;opacity:.6}
 </style>
 </head>
 <body>
@@ -2555,6 +2559,8 @@ const wixInsert = (col, data) => wixData('items', { dataCollectionId: col, dataI
 const LL = (vi, en) => document.documentElement.dataset.lang === 'en' ? en : vi;
 const vvEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+/* Địa điểm mở Google Maps. Thêm "Sa Pa, Lào Cai" nếu khách chưa ghi để tìm đúng nơi. */
+const mapUrl = loc => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/sa\s*pa|lào cai|lao cai/i.test(loc) ? loc : loc + ', Sa Pa, Lào Cai');
 const ICON_USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>';
 const ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 const ICON_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
@@ -2622,7 +2628,7 @@ function arcCardHtml(d, idx){
     <div class="arc-meta">
       <span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
       <div class="arc-title">“${vvEsc(d.title)}”</div>
-      ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
+      ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${mapUrl(d.location)}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
       <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
       ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
       ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
@@ -2663,7 +2669,7 @@ async function loadArchive(){
 function arcSide(d, el){
   el.innerHTML = `<span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
     <div class="roll-title">“${vvEsc(d.title)}”</div>
-    ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
+    ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${mapUrl(d.location)}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
     <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
       ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
       ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
