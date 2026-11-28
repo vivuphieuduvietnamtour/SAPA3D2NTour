@@ -859,6 +859,116 @@ html.editing .frame .temp{display:block}
 .panel-ph.n2 .ph,.panel-ph.n2 .ph:first-child{grid-row:auto;aspect-ratio:4/5}
 .hero .wx-meta{max-width:26ch}
 .hero .wx{gap:0 clamp(48px,7vw,110px)}
+
+/* =========================================================
+   FILM CỦA BẠN, SHOT BY OUR TRAVELLERS, PLAYBOOK
+   ========================================================= */
+.arc{columns:3 300px;column-gap:clamp(16px,2vw,28px)}
+.arc-card{break-inside:avoid;margin:0 0 clamp(16px,2vw,28px);background:#fff;border:1.5px solid var(--dark)}
+.arc-ph{display:block;width:100%;padding:0;border:0;background:var(--paper-2);cursor:zoom-in}
+.arc-ph img{display:block;width:100%;height:auto}
+.arc-meta{padding:16px 18px 18px}
+.arc-no{display:block;font-family:var(--cond);font-weight:500;font-size:10.4px;letter-spacing:.025em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.arc-title{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.12;color:var(--dark);margin:0 0 12px}
+.arc-line{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.arc-line+.arc-line{margin-top:4px}
+.arc-line svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--midnight);stroke-width:1.6}
+.arc-quote{margin:14px 0 0;padding-left:12px;border-left:2px solid var(--rose);font-size:13.5px;line-height:1.65;color:var(--ink)}
+.vv-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--cond);font-size:10.4px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;color:var(--midnight);background:none;border:0;border-bottom:1.5px solid currentColor;padding:2px 0;cursor:pointer;text-decoration:none}
+.arc-empty{column-span:all;border:1.5px dashed var(--midnight);background:var(--paper-2);padding:clamp(28px,4vw,48px);text-align:center;color:var(--ink-2)}
+.arc-empty b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;color:var(--dark);margin-bottom:6px}
+.arc-more{text-align:center;margin-top:10px}
+#arcMore[hidden],.fb[hidden],.vroll[hidden],.vlb-nav[hidden]{display:none}
+
+.film-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.film-steps{list-style:none;margin:0;padding:0;counter-reset:fs}
+.film-steps li{counter-increment:fs;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-top:1.5px solid var(--line)}
+.film-steps li:last-child{border-bottom:1.5px solid var(--line)}
+.film-steps li::before{content:"0" counter(fs);font-family:var(--cond);font-weight:500;font-size:11.1px;color:var(--rust);padding-top:6px}
+.film-steps b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;color:var(--dark);margin-bottom:4px}
+.film-steps span.d{font-size:13.5px;color:var(--ink-2)}
+.form.film-form{position:relative;top:auto}
+.film-form .btn[disabled]{opacity:.55;pointer-events:none}
+.film-form .vhint{font-size:12px;line-height:1.55;color:var(--ink-2);margin-top:14px}
+
+.vroll{margin-top:clamp(40px,6vw,72px)}
+.roll-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1.5px solid var(--dark);padding-bottom:16px;margin-bottom:20px}
+.roll-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1;color:var(--dark);margin:6px 0 0}
+.roll-sub{font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.roll-actions{display:flex;flex-wrap:wrap;gap:10px}
+.roll-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.shot{position:relative;display:block;width:100%;margin:0;padding:0;border:0;background:var(--paper-2);aspect-ratio:3/2;overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.shot:hover img{transform:scale(1.03)}}
+.shot .vno{position:absolute;left:8px;top:6px;font-family:var(--cond);font-size:10.4px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.shot .st{position:absolute;right:8px;bottom:8px;font-family:var(--cond);font-size:9.6px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;background:var(--lime);color:var(--dark);padding:3px 7px}
+.shot.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:vvShimmer 1.2s linear infinite}
+@keyframes vvShimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+.fb{margin-top:clamp(48px,7vw,88px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:start}
+.fb-intro .roll-title{margin-bottom:12px}
+.fb-form{background:#fff;border:1.5px solid var(--dark);padding:clamp(22px,3vw,36px)}
+.vv-fld{margin-top:18px}
+.vv-fld:first-child{margin-top:0}
+.vv-fld label,.vv-fld .lbl{display:block;font-family:var(--cond);font-size:10.4px;letter-spacing:.025em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.vv-fld input,.vv-fld textarea,.vv-fld select{display:block;width:100%;font:inherit;font-size:14px;color:var(--dark);background:var(--paper);border:1.5px solid rgba(10,51,35,.3);padding:10px 12px;border-radius:0;outline:none;color-scheme:light;transition:border-color .2s ease}
+.vv-fld input:focus,.vv-fld textarea:focus{border-color:var(--dark)}
+.vv-fld textarea{min-height:92px;resize:vertical;line-height:1.6}
+.vv-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.scale button,.vseg button{font-family:var(--cond);font-size:10.4px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;padding:9px 12px;border:1.5px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .14s var(--ease-out)}
+.chips button[aria-pressed="true"],.scale button[aria-pressed="true"],.vseg button[aria-pressed="true"]{background:var(--dark);color:#fff}
+.chips button:active,.scale button:active,.vseg button:active{transform:scale(.97)}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.scale button{padding:9px 0}
+.scale-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2);margin-top:4px}
+.vv-check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.vv-check input{-webkit-appearance:checkbox;appearance:auto;width:16px;height:16px;flex:none;margin:3px 0 0;padding:0;border:0;accent-color:var(--dark)}
+.vv-msg{margin-top:14px;font-size:13px;line-height:1.55;font-weight:500;color:var(--midnight);min-height:1em}
+.vv-msg.bad{color:var(--rust)}
+.fb-form .btn,.vlb-side .btn{margin-top:20px;width:100%;justify-content:center}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+.vlb{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:minmax(0,1fr) min(400px,100%);background:rgba(10,51,35,.94);opacity:0;transition:opacity .2s ease}
+.vlb.open{opacity:1}
+.vlb[hidden]{display:none}
+.vlb-ph{position:relative;display:grid;place-items:center;padding:clamp(16px,3vw,44px);min-height:0}
+.vlb-ph img{max-width:100%;max-height:calc(100vh - 88px);object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.vlb-close{position:absolute;top:14px;left:14px;font-family:var(--cond);font-size:10.4px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;color:var(--paper);background:none;border:1.5px solid rgba(247,244,213,.5);padding:8px 12px;cursor:pointer}
+.vlb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1.5px solid rgba(247,244,213,.5);background:rgba(10,51,35,.4);color:var(--paper);font-size:20px;cursor:pointer}
+.vlb-nav.prev{left:14px}.vlb-nav.next{right:14px}
+.vlb-side{background:var(--paper);overflow:auto;padding:clamp(22px,3vw,32px)}
+.vlb-side .roll-title{font-size:32px;margin-bottom:10px}
+.vseg{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.vseg button+button{border-left:0}
+.share-form{margin-top:18px}
+.share-form[hidden]{display:none}
+@media (max-width:860px){
+  .film-in,.fb{grid-template-columns:1fr}
+  .vlb{grid-template-columns:1fr;grid-template-rows:minmax(0,46vh) minmax(0,1fr)}
+  .vlb-ph img{max-height:42vh}
+  .vv-two{grid-template-columns:1fr}
+}
+
+.pb-link{font-family:var(--cond);font-size:10.4px;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:0;cursor:pointer;opacity:.75}
+.pb{position:fixed;inset:0;z-index:130;background:var(--paper);overflow:auto}
+.pb[hidden]{display:none}
+.pb-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--pad);background:var(--paper);border-bottom:1.5px solid var(--dark)}
+.pb-bar .eyebrow{color:var(--midnight)}
+.pb-login{max-width:460px;margin:10vh auto;padding:0 var(--pad)}
+.pb-login .form{position:relative;top:auto}
+.pb-read{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:var(--max);margin:0 auto;padding:clamp(28px,4vw,56px) var(--pad) 96px}
+.pb-toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.pb-toc a{font-size:12.5px;line-height:1.45;color:var(--ink-2);text-decoration:none;padding:7px 10px;border-left:2px solid transparent}
+.pb-toc a:hover{border-left-color:var(--rose);color:var(--dark)}
+.pb-doc h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:0 0 8px;color:var(--dark)}
+.pb-sec{padding-top:28px;margin-top:28px;border-top:1.5px solid var(--line)}
+.pb-sec>h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.05;letter-spacing:-.01em;margin:0 0 14px;color:var(--dark)}
+.pb-sec h4{font-family:var(--cond);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:var(--midnight);margin:18px 0 6px}
+.pb-sec p{margin:0 0 10px;max-width:68ch}
+.pb-sec ul{margin:0 0 12px;padding-left:20px;max-width:68ch;list-style:disc}
+.pb-sec li{margin:2px 0}
+@media (max-width:860px){.pb-read{grid-template-columns:1fr}.pb-toc{position:static}}
 </style>
 </head>
 <body>
@@ -873,7 +983,9 @@ html.editing .frame .temp{display:block}
       <a href="#am-thuc"><span class="vi">Ẩm thực</span><span class="en">Local Food</span></a>
       <a href="#trai-nghiem"><span class="vi">Trải nghiệm</span><span class="en">Experiences</span></a>
       <a href="#lich-trinh"><span class="vi">Lịch trình</span><span class="en">Itinerary</span></a>
+      <a href="#anh-khach"><span class="vi">Ảnh khách</span><span class="en">Traveller Shots</span></a>
       <a href="#dat-tour"><span class="vi">Đặt tour & Hỏi đáp</span><span class="en">Booking & FAQ</span></a>
+      <a href="#film"><span class="vi">Film của bạn</span><span class="en">Your Film</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set-lang="vi" aria-pressed="true">VI</button>
@@ -1093,11 +1205,29 @@ html.editing .frame .temp{display:block}
 </section>
 
 <!-- ================= 6. BOOKING & FAQ ================= -->
-<section id="dat-tour" class="sec" data-title="6. Đặt tour & Hỏi đáp">
+<!-- ================= 6. SHOT BY OUR TRAVELLERS ================= -->
+<section id="anh-khach" class="sec" data-title="6. Ảnh khách chụp">
   <div class="wrap">
     <header class="sec-head">
       <div class="rv">
-        <div class="sec-num"><span>06</span><span class="eyebrow">Booking</span></div>
+        <div class="sec-num"><span>06</span><span class="eyebrow">Film Memory Archive</span></div>
+        <h2>Shot by Our Travellers</h2>
+      </div>
+      <p class="lede rv" style="--d:80ms">
+        <span class="vi">Những khung hình do chính khách của vivuphieudu chụp bằng máy film trong chuyến đi, kèm vài dòng cảm nghĩ của người chụp. Mỗi tấm ở đây đều do khách tự chọn chia sẻ.</span>
+        <span class="en">Frames shot on film by our own travellers, with a few words from the person behind the camera. Every photo here was shared by the traveller who took it.</span>
+      </p>
+    </header>
+    <div class="arc" id="arcGrid" aria-live="polite"></div>
+    <div class="arc-more"><button class="btn btn-ghost" id="arcMore" type="button" hidden><span class="vi">Xem thêm ảnh</span><span class="en">Show more</span></button></div>
+  </div>
+</section>
+
+<section id="dat-tour" class="sec" data-title="7. Đặt tour & Hỏi đáp">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="rv">
+        <div class="sec-num"><span>07</span><span class="eyebrow">Booking</span></div>
         <h2><span class="vi">Đặt tour & Hỏi đáp</span><span class="en">Booking & FAQ</span></h2>
       </div>
       <p class="lede rv" style="--d:80ms">
@@ -1184,10 +1314,137 @@ html.editing .frame .temp{display:block}
   </div>
 </section>
 
+
+<!-- ================= 8. FILM CỦA BẠN ================= -->
+<section id="film" class="sec glow" data-title="8. Film của bạn">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="rv">
+        <div class="sec-num"><span>08</span><span class="eyebrow">Developed Film</span></div>
+        <h2><span class="vi">Film của bạn đã tráng xong</span><span class="en">Your Sa Pa Film is Ready</span></h2>
+      </div>
+      <p class="lede rv" style="--d:80ms">
+        <span class="vi">Sau chuyến đi, team tráng và scan cuộn film của bạn rồi gửi Film ID kèm mã truy cập qua Zalo hoặc email. Chỉ người có mã mới mở được cuộn film.</span>
+        <span class="en">After the trip, we develop and scan your roll, then send you a Film ID and access code via Zalo or email. Only someone with the code can open your roll.</span>
+      </p>
+    </header>
+
+    <div class="film-in">
+      <ol class="film-steps rv">
+        <li><div><b><span class="vi">Nhận tin nhắn</span><span class="en">Get the message</span></b><span class="d"><span class="vi">"Your Sa Pa Film is Ready!" kèm Film ID và mã truy cập.</span><span class="en">"Your Sa Pa Film is Ready!" with your Film ID and access code.</span></span></div></li>
+        <li><div><b><span class="vi">Mở cuộn film</span><span class="en">Open your roll</span></b><span class="d"><span class="vi">Nhập Film ID và mã vào ô bên cạnh để xem toàn bộ ảnh.</span><span class="en">Enter the Film ID and code to see every frame.</span></span></div></li>
+        <li><div><b><span class="vi">Tải ảnh về</span><span class="en">Download</span></b><span class="d"><span class="vi">Tải từng tấm hoặc cả cuộn trong một file .zip.</span><span class="en">Save single frames or the whole roll as one .zip file.</span></span></div></li>
+        <li><div><b><span class="vi">Chọn ảnh chia sẻ</span><span class="en">Choose what to share</span></b><span class="d"><span class="vi">Mỗi tấm có hai lựa chọn: Keep Private hoặc Share to Archive. Ảnh chia sẻ sẽ hiện ở mục Shot by Our Travellers.</span><span class="en">Each frame has two options: Keep Private or Share to Archive. Shared frames appear in Shot by Our Travellers.</span></span></div></li>
+      </ol>
+
+      <form class="form film-form rv" id="filmForm" novalidate>
+        <div class="eyebrow">Your Sa Pa Film</div>
+        <h3><span class="vi">Mở cuộn film</span><span class="en">Open your roll</span></h3>
+        <div class="fld">
+          <label for="fFilmId">Film ID</label>
+          <input id="fFilmId" autocomplete="off" spellcheck="false" placeholder="SP2611-XXXX">
+        </div>
+        <div class="fld">
+          <label for="fFilmCode"><span class="vi">Mã truy cập</span><span class="en">Access code</span></label>
+          <input id="fFilmCode" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX">
+          <span class="err" id="eFilm"></span>
+        </div>
+        <button class="btn" type="submit" id="filmBtn"><span class="vi">Mở cuộn film</span><span class="en">Open roll</span></button>
+        <p class="vhint"><span class="vi">Không có mã hoặc quên mã? Nhắn team qua Zalo để được gửi lại.</span><span class="en">No code or lost it? Message us on Zalo and we will resend it.</span></p>
+      </form>
+    </div>
+
+    <div class="vroll" id="roll" hidden>
+      <div class="roll-head">
+        <div>
+          <span class="eyebrow" id="rollEyebrow"></span>
+          <div class="roll-title" id="rollTitle"></div>
+          <div class="roll-sub" id="rollSub"></div>
+        </div>
+        <div class="roll-actions">
+          <button class="btn btn-solid" type="button" id="rollZip"><span class="vi">Tải cả cuộn (.zip)</span><span class="en">Download roll (.zip)</span></button>
+          <button class="btn btn-ghost" type="button" id="rollLock"><span class="vi">Đóng cuộn</span><span class="en">Close roll</span></button>
+        </div>
+      </div>
+      <div class="roll-grid" id="rollGrid"></div>
+    </div>
+
+    <div class="fb" id="fbBox" hidden>
+      <div class="fb-intro">
+        <span class="eyebrow"><span class="vi">Góp ý riêng cho team</span><span class="en">Private feedback</span></span>
+        <div class="roll-title"><span class="vi">Chuyến đi của bạn thế nào?</span><span class="en">How was your trip?</span></div>
+        <p class="lede"><span class="vi">Phần này không hiện trên web. Chỉ team vivuphieudu đọc để làm tour tốt hơn. Cảm nghĩ muốn đăng công khai, bạn viết kèm ảnh khi chọn Share to Archive.</span><span class="en">This part is never shown on the site. Only our team reads it to improve the tour. To share your thoughts publicly, add them to a photo when you choose Share to Archive.</span></p>
+      </div>
+      <form class="fb-form" id="fbForm" novalidate>
+        <div class="vv-fld">
+          <span class="lbl"><span class="vi">Mức hài lòng chung</span><span class="en">Overall satisfaction</span></span>
+          <div class="chips" id="fbOverall" role="group"></div>
+        </div>
+        <div class="vv-fld">
+          <span class="lbl"><span class="vi">Bạn có giới thiệu tour cho bạn bè không? (0: chắc chắn không, 10: chắc chắn có)</span><span class="en">Would you recommend us to a friend? (0: not at all, 10: definitely)</span></span>
+          <div class="scale" id="fbNps" role="group"></div>
+        </div>
+        <div class="vv-fld">
+          <label for="fbLiked"><span class="vi">Điều bạn thích nhất</span><span class="en">What you liked most</span></label>
+          <textarea id="fbLiked" maxlength="600"></textarea>
+        </div>
+        <div class="vv-fld">
+          <span class="lbl"><span class="vi">Những phần tour cần cải thiện</span><span class="en">What we should improve</span></span>
+          <div class="chips" id="fbImprove" role="group"></div>
+        </div>
+        <div class="vv-fld">
+          <label for="fbImproveText"><span class="vi">Góp ý cụ thể</span><span class="en">Details</span></label>
+          <textarea id="fbImproveText" maxlength="1000"></textarea>
+        </div>
+        <div class="vv-fld vv-two">
+          <div><label for="fbNext"><span class="vi">Chuyến tiếp theo bạn muốn đi</span><span class="en">Where you would go next</span></label><input id="fbNext" maxlength="120"></div>
+          <div><label for="fbContact"><span class="vi">Zalo hoặc email (không bắt buộc)</span><span class="en">Zalo or email (optional)</span></label><input id="fbContact" maxlength="120"></div>
+        </div>
+        <label class="vv-check"><input type="checkbox" id="fbConsent"><span><span class="vi">Đồng ý để vivuphieudu liên hệ khi có tour mới.</span><span class="en">vivuphieudu may contact me about new trips.</span></span></label>
+        <button class="btn btn-solid" type="submit" id="fbBtn"><span class="vi">Gửi góp ý</span><span class="en">Send feedback</span></button>
+        <div class="vv-msg" id="fbMsg" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Xem ảnh lớn: dùng chung cho cuộn film và Archive -->
+<div class="vlb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="vlb-ph">
+    <button class="vlb-close" type="button" id="lbClose"><span class="vi">Đóng</span><span class="en">Close</span></button>
+    <button class="vlb-nav prev" type="button" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <img id="lbImg" alt="">
+    <button class="vlb-nav next" type="button" id="lbNext" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="vlb-side" id="lbSide"></div>
+</div>
+
+<!-- Playbook: sổ chiến thuật nội bộ -->
+<div class="pb" id="pb" hidden role="dialog" aria-modal="true" aria-label="Playbook">
+  <div class="pb-bar">
+    <span class="eyebrow">vivuphieudu | Playbook</span>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" type="button" id="pbLogout" hidden><span class="vi">Đăng xuất</span><span class="en">Log out</span></button>
+      <button class="btn btn-ghost" type="button" id="pbClose"><span class="vi">Đóng</span><span class="en">Close</span></button>
+    </div>
+  </div>
+  <div class="pb-login" id="pbLoginBox">
+    <form class="form" id="pbForm" novalidate>
+      <div class="eyebrow"><span class="vi">Chỉ dành cho hướng dẫn viên và team</span><span class="en">Guides and team only</span></div>
+      <h3><span class="vi">Sổ chiến thuật</span><span class="en">Playbook</span></h3>
+      <div class="fld"><label for="pbUser"><span class="vi">Tên đăng nhập</span><span class="en">Username</span></label><input id="pbUser" autocomplete="username"></div>
+      <div class="fld"><label for="pbPass"><span class="vi">Mật khẩu</span><span class="en">Password</span></label><input id="pbPass" type="password" autocomplete="current-password"><span class="err" id="ePb"></span></div>
+      <button class="btn" type="submit" id="pbBtn"><span class="vi">Mở sổ</span><span class="en">Open</span></button>
+    </form>
+  </div>
+  <div class="pb-read" id="pbRead" hidden></div>
+</div>
+
 <footer>
   <div class="wrap">
     <span class="brand"><img data-lib="logo-dark" alt="Vivu phiêu du"></span>
     <span>144 Xuân Thủy, Cầu Giấy, <span class="vi">Hà Nội</span><span class="en">Hanoi</span></span>
+    <button class="pb-link" type="button" id="pbOpenLink">Playbook <span class="vi">(hướng dẫn viên)</span><span class="en">(guides)</span></button>
   </div>
 </footer>
 
@@ -1216,7 +1473,11 @@ const CONFIG = {
   hotline: '0819018489',        // Hotline / Zalo
   zalo: '0819018489',
   fanpage: 'https://www.facebook.com/profile.php?id=61596324794618',
-  bookingEndpoint: null,         // URL nhận đăng ký (Formspree, Google Apps Script...), nhận JSON qua POST
+  bookingEndpoint: null,
+  // Kho dữ liệu Wix (collection Archive và Feedback). Client ID công khai, không phải mật khẩu.
+  wixClientId: '20ec8da5-fb93-41c9-9e4d-f1e7522729f5',
+  filmBase: 'films/',            // thư mục chứa các cuộn film đã mã hóa (tạo bằng desk.html)
+  siteUrl: null,                 // link web đầy đủ dùng khi chia sẻ Facebook; để trống sẽ tự lấy         // URL nhận đăng ký (Formspree, Google Apps Script...), nhận JSON qua POST
   // Dự báo săn mây (nhập tay theo bảng dự báo bình minh). Ngày đã qua sẽ tự ẩn.
   cloudSpot: { vi:'Ô Quy Hồ', en:'Ô Quy Hồ' },
   cloudForecast: [
@@ -2068,9 +2329,10 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) $$('.rv').forEach(el
     add(FRAMES.some(f => f.cap && !LIBRARY[f.img]), 'Ảnh cho khung phim 06 (Vườn Quốc gia Hoàng Liên, Thác Bạc)', '1. Sa Pa', '.strip');
     add(FOOD.some(f => f.groups.some(g => g.dishes.some(d => !d[3]))), 'Mô tả hương vị còn thiếu', '3. Ẩm thực', '#foodPanels');
     add(true, 'Xác nhận ảnh gán tạm trong Điểm đến, Ẩm thực và Trải nghiệm (bật Biên tập để thấy nhãn "Gán tạm")', '3. Ẩm thực', '#foodTabs');
-    add(!(CONFIG.packages||[]).length, 'Giá tour / người (CONFIG.packages)', '6. Đặt tour', '#priceTag');
-    add(!CONFIG.hotline && !CONFIG.zalo, 'Số Hotline/Zalo', '6. Đặt tour', '#contactList');
-    add(!CONFIG.fanpage, 'Link Fanpage', '6. Đặt tour', '#contactList');
+    add(!(CONFIG.packages||[]).length, 'Giá tour / người (CONFIG.packages)', '7. Đặt tour', '#priceTag');
+    add(!CONFIG.hotline && !CONFIG.zalo, 'Số Hotline/Zalo', '7. Đặt tour', '#contactList');
+    add(!CONFIG.fanpage, 'Link Fanpage', '7. Đặt tour', '#contactList');
+    add(!CONFIG.wixClientId, 'Kết nối kho dữ liệu Wix (CONFIG.wixClientId) để khách chia sẻ ảnh và gửi góp ý', '8. Film của bạn', '#film');
     return L;
   };
   const usage = k => {
@@ -2179,6 +2441,429 @@ if (LIBRARY.fansipan) $('#heroBg').style.backgroundImage = `url(${LIBRARY.fansip
 const heroEl = $('.hero');
 const navSolid = () => nav.classList.toggle('solid', scrollY > heroEl.offsetHeight * .55);
 addEventListener('scroll', navSolid, {passive:true}); navSolid();
+
+/* =========================================================
+   VV: mã hóa ảnh film và sổ chiến thuật (AES-GCM 256, khóa từ PBKDF2-SHA256), nén zip.
+   Dùng chung cho index.html và desk.html. Chạy hoàn toàn trên trình duyệt.
+   ========================================================= */
+const VV = (() => {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s) };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const rand = n => crypto.getRandomValues(new Uint8Array(n));
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const code = n => [...rand(n)].map(x => B32[x & 31]).join('');
+  const normCode = s => String(s || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+  const normId = s => String(s || '').toUpperCase().replace(/[^0-9A-Z-]/g, '');
+  async function pbkdf(secret, salt, iter = 200000){
+    const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt: typeof salt === 'string' ? enc.encode(salt) : salt, iterations: iter, hash:'SHA-256' },
+      base, { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  }
+  const rawKey = u8 => crypto.subtle.importKey('raw', u8, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  async function seal(key, data){
+    const iv = rand(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, data));
+    const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+  }
+  async function open(key, buf){
+    const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    return new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv: u.subarray(0, 12) }, key, u.subarray(12)));
+  }
+  const filmKey = (id, accessCode) => pbkdf(normCode(accessCode), 'vivuphieudu/film/' + normId(id));
+  const sha = async s => b64(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))));
+  /* zip không nén (ảnh JPEG đã nén sẵn) */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0 };
+  function zip(files){
+    const parts = [], cen = []; let off = 0;
+    const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    for (const f of files){
+      const name = enc.encode(f.name), data = f.data, c = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+      h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, tm, true); ch.setUint16(14, dt, true);
+      ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      cen.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type:'application/zip' });
+  }
+  function save(blob, name){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 2000);
+  }
+  /* sổ chiến thuật: nội dung mã hóa bằng khóa ngẫu nhiên CK; mỗi tài khoản giữ một bản CK bọc bằng khóa từ tên đăng nhập + mật khẩu */
+  const userKey = (user, pass, salt, h) => pbkdf(String(user).trim().toLowerCase() + '\n' + pass, salt + ':' + h, 250000);
+  async function pbOpen(file, user, pass){
+    const h = await sha(String(user).trim().toLowerCase());
+    const w = (file.users || []).find(x => x.h === h); if (!w) throw new Error('nouser');
+    const ck = await open(await userKey(user, pass, file.salt, h), unb64(w.w));
+    const data = JSON.parse(dec.decode(await open(await rawKey(ck), unb64(file.data))));
+    return { ck, data };
+  }
+  return { enc, dec, b64, unb64, rand, code, normCode, normId, pbkdf, rawKey, seal, open, filmKey, sha, zip, save, userKey, pbOpen };
+})();
+
+/* =========================================================
+   KHO DỮ LIỆU WIX: Archive (ai cũng xem, khách tự đăng), Feedback (chỉ team đọc)
+   ========================================================= */
+const WIXAPI = 'https://www.wixapis.com';
+let wixTok = null;
+async function wixToken(){
+  if (wixTok && wixTok.exp > Date.now()) return wixTok.t;
+  try{ const s = JSON.parse(sessionStorage.getItem('vv-tok') || 'null'); if (s && s.exp > Date.now()) return (wixTok = s).t }catch(e){}
+  const r = await fetch(WIXAPI + '/oauth2/token', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ clientId: CONFIG.wixClientId, grantType:'anonymous' }) });
+  if (!r.ok) throw new Error('token ' + r.status);
+  const j = await r.json(); wixTok = { t: j.access_token, exp: Date.now() + Math.max(60, (j.expires_in || 14400) - 300) * 1000 };
+  try{ sessionStorage.setItem('vv-tok', JSON.stringify(wixTok)) }catch(e){}
+  return wixTok.t;
+}
+async function wixData(path, body){
+  const r = await fetch(WIXAPI + '/wix-data/v2/' + path, { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization': await wixToken() }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(path + ' ' + r.status + ' ' + (await r.text()).slice(0, 160));
+  return r.json();
+}
+const wixInsert = (col, data) => wixData('items', { dataCollectionId: col, dataItem: { data } });
+
+/* ---------- tiện ích ---------- */
+const LL = (vi, en) => document.documentElement.dataset.lang === 'en' ? en : vi;
+const vvEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const ICON_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
+const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtMonth = m => { if (!/^\d{4}-\d{2}$/.test(m || '')) return ''; const [y, mo] = m.split('-'); return T(`tháng ${+mo}/${y}`, `${MON_EN[+mo - 1]} ${y}`) };
+const FILM_BASE = CONFIG.filmBase || 'films/';
+const SITE_URL = () => CONFIG.siteUrl || (location.origin + location.pathname);
+const shareUrl = id => SITE_URL() + '?photo=' + encodeURIComponent(id) + '#anh-khach';
+const fbUrl = id => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl(id));
+async function fetchBin(path){
+  const r = await fetch(path, { cache:'no-cache' });
+  if (!r.ok){ const e = new Error('http ' + r.status); e.status = r.status; throw e }
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function decryptImg(path, keyB64){
+  const u = await VV.open(await VV.rawKey(VV.unb64(keyB64)), await fetchBin(path));
+  return URL.createObjectURL(new Blob([u], { type:'image/jpeg' }));
+}
+async function pool(items, n, fn){
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length){ const k = i++; try{ await fn(items[k], k) }catch(e){ console.warn('vivu', e) } }
+  }));
+}
+const placeNames = () => [...new Set(PLACES.map(p => LL(p.vi, p.en)))];
+
+/* ---------- xem ảnh lớn ---------- */
+const LB = { list:[], i:0, render:null };
+function lbOpen(list, i, render){
+  Object.assign(LB, { list, i, render });
+  const lb = $('#lb'); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('open'));
+  document.body.style.overflow = 'hidden'; lbShow(); $('#lbClose').focus();
+}
+async function lbShow(){
+  const it = LB.list[LB.i];
+  $('#lbPrev').hidden = $('#lbNext').hidden = LB.list.length < 2;
+  $('#lbImg').src = it.thumbUrl || ''; $('#lbImg').alt = it.alt || '';
+  LB.render(it, $('#lbSide'));
+  try{ const full = await it.full(); if (LB.list[LB.i] === it) $('#lbImg').src = full }catch(e){}
+}
+function lbClose(){ const lb = $('#lb'); lb.classList.remove('open'); setTimeout(() => { lb.hidden = true }, 200); document.body.style.overflow = '' }
+const lbStep = d => { LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow() };
+$('#lbClose').onclick = lbClose;
+$('#lbPrev').onclick = () => lbStep(-1);
+$('#lbNext').onclick = () => lbStep(1);
+$('#lb').addEventListener('click', e => { if (e.target.classList.contains('vlb-ph')) lbClose() });
+addEventListener('keydown', e => {
+  if ($('#lb').hidden) return;
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (e.key === 'Escape') lbClose();
+  else if (!typing && e.key === 'ArrowLeft') lbStep(-1);
+  else if (!typing && e.key === 'ArrowRight') lbStep(1);
+});
+const fullLoader = (path, key) => { let p = null; return () => p || (p = decryptImg(path, key)) };
+
+/* =========================================================
+   SHOT BY OUR TRAVELLERS
+   ========================================================= */
+const ARC = { items:[], shown:0, PAGE:12 };
+const arcEmpty = () => `<div class="arc-empty"><b>${T('Chưa có ảnh nào được chia sẻ', 'No shared photos yet')}</b>${T('Khi khách mở cuộn film của mình và chọn Share to Archive, ảnh sẽ hiện ở đây.', 'When travellers open their roll and choose Share to Archive, their photos will appear here.')}</div>`;
+function arcCardHtml(d, idx){
+  return `<article class="arc-card" data-i="${idx}">
+    <button class="arc-ph" type="button" data-i="${idx}" style="aspect-ratio:${d.w || 3}/${d.h || 2}" aria-label="${vvEsc(d.title)}"><img alt="${vvEsc(d.title)}"></button>
+    <div class="arc-meta">
+      <span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
+      <div class="arc-title">“${vvEsc(d.title)}”</div>
+      ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
+      <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}</span></div>
+      ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
+      <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>
+    </div></article>`;
+}
+async function arcMore(){
+  const grid = $('#arcGrid'), from = ARC.shown, slice = ARC.items.slice(from, from + ARC.PAGE);
+  ARC.shown += slice.length;
+  grid.insertAdjacentHTML('beforeend', slice.map((d, k) => arcCardHtml(d, from + k)).join(''));
+  $('#arcMore').hidden = ARC.shown >= ARC.items.length;
+  await pool(slice, 4, async (d, k) => {
+    const card = grid.querySelector(`.arc-card[data-i="${from + k}"]`);
+    try{ d.thumbUrl = await decryptImg(`${FILM_BASE}${d.filmId}/t${d.file}.bin`, d.key); card.querySelector('img').src = d.thumbUrl }
+    catch(e){ d.bad = true; card.remove() }
+  });
+}
+async function loadArchive(){
+  const grid = $('#arcGrid');
+  ARC.items = []; ARC.shown = 0; grid.innerHTML = '';
+  if (CONFIG.wixClientId){
+    try{
+      const j = await wixData('items/query', { dataCollectionId:'Archive', query:{ filter:{ hidden:{ $ne:true } }, sort:[{ fieldName:'_createdDate', order:'DESC' }], paging:{ limit:100 } } });
+      ARC.items = (j.dataItems || []).map(x => ({ ...x.data, id: x.id || x.data._id })).filter(d => d.filmId && d.key && d.file && d.title);
+      ARC.items.forEach(d => { d.full = fullLoader(`${FILM_BASE}${d.filmId}/p${d.file}.bin`, d.key); d.alt = d.title });
+    }catch(e){ console.warn('vivu archive', e) }
+  }
+  if (!ARC.items.length){ grid.innerHTML = arcEmpty(); $('#arcMore').hidden = true; return }
+  await arcMore();
+  const pid = new URLSearchParams(location.search).get('photo');
+  if (pid){
+    const k = ARC.items.findIndex(x => x.id === pid);
+    while (k >= ARC.shown && ARC.shown < ARC.items.length) await arcMore();
+    if (k >= 0 && !ARC.items[k].bad) lbOpen(ARC.items.filter(x => !x.bad), ARC.items.filter(x => !x.bad).indexOf(ARC.items[k]), arcSide);
+  }
+}
+function arcSide(d, el){
+  el.innerHTML = `<span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
+    <div class="roll-title">“${vvEsc(d.title)}”</div>
+    ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
+    <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}</span></div>
+    ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
+    <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>`;
+}
+$('#arcGrid').addEventListener('click', e => {
+  const b = e.target.closest('.arc-ph'); if (!b) return;
+  const list = ARC.items.slice(0, ARC.shown).filter(x => !x.bad);
+  lbOpen(list, list.indexOf(ARC.items[+b.dataset.i]), arcSide);
+});
+$('#arcMore').onclick = arcMore;
+
+/* =========================================================
+   FILM CỦA BẠN: mở cuộn bằng Film ID + mã truy cập
+   ========================================================= */
+const FILM = { id:null, man:null, items:[], shared:{}, choice:{} };
+async function openRoll(id, code){
+  id = VV.normId(id);
+  let raw;
+  try{ raw = await fetchBin(`${FILM_BASE}${id}/manifest.bin`) }catch(e){ throw new Error(e.status === 404 ? 'noid' : 'net') }
+  try{ return JSON.parse(VV.dec.decode(await VV.open(await VV.filmKey(id, code), raw))) }catch(e){ throw new Error('badcode') }
+}
+$('#filmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('#fFilmId').value, code = $('#fFilmCode').value, err = $('#eFilm'), btn = $('#filmBtn');
+  err.textContent = '';
+  if (!VV.normId(id) || !VV.normCode(code)) return err.textContent = LL('Nhập đủ Film ID và mã truy cập.', 'Enter both the Film ID and the access code.');
+  btn.disabled = true;
+  try{
+    const man = await openRoll(id, code);
+    try{ sessionStorage.setItem('vv-film', JSON.stringify({ id: man.id, code })) }catch(e){}
+    await showRoll(man);
+  }catch(ex){
+    err.textContent = { noid: LL('Không tìm thấy Film ID này. Kiểm tra lại, hoặc cuộn film chưa được đưa lên web.', 'Film ID not found. Check it again, or your roll is not online yet.'),
+      badcode: LL('Mã truy cập chưa đúng.', 'The access code is not correct.'), net: LL('Chưa tải được cuộn film. Thử lại sau ít phút.', 'Could not load the roll. Please try again shortly.') }[ex.message] || LL('Có lỗi, vui lòng thử lại.', 'Something went wrong, please try again.');
+  }
+  btn.disabled = false;
+});
+async function showRoll(man){
+  FILM.id = man.id; FILM.man = man; FILM.shared = {}; FILM.choice = {};
+  FILM.items = man.photos.map(p => ({ ...p, alt: 'Photo #' + p.n, full: fullLoader(`${FILM_BASE}${man.id}/p${p.f}.bin`, p.k) }));
+  $('#rollEyebrow').textContent = 'Film ID ' + man.id;
+  $('#rollTitle').innerHTML = man.guest ? T(`Cuộn film của ${vvEsc(man.guest)}`, `${vvEsc(man.guest)}'s roll`) : T('Cuộn film của bạn', 'Your roll');
+  $('#rollSub').innerHTML = [T(`${man.photos.length} khung hình`, `${man.photos.length} frames`), man.month ? fmtMonth(man.month) : '', man.tour ? 'Tour ' + vvEsc(man.tour) : ''].filter(Boolean).join(', ');
+  $('#rollGrid').innerHTML = FILM.items.map((p, i) => `<button class="shot loading" type="button" data-i="${i}" aria-label="Photo #${p.n}"><img alt=""><span class="vno">#${p.n}</span></button>`).join('');
+  $('#roll').hidden = false; $('#fbBox').hidden = false;
+  let sent = false; try{ sent = !!localStorage.getItem('vv-fb-' + man.id) }catch(e){}
+  if (sent) fbDone();
+  $('#roll').scrollIntoView({ behavior:'smooth', block:'start' });
+  if (CONFIG.wixClientId){
+    wixData('items/query', { dataCollectionId:'Archive', query:{ filter:{ filmId: man.id }, paging:{ limit:100 } } })
+      .then(j => { (j.dataItems || []).forEach(x => { FILM.shared[x.data.photoNo] = x.id || x.data._id }); markShared() }).catch(e => console.warn('vivu', e));
+  }
+  await pool(FILM.items, 4, async (p, i) => {
+    const b = $(`#rollGrid .shot[data-i="${i}"]`);
+    p.thumbUrl = await decryptImg(`${FILM_BASE}${man.id}/t${p.f}.bin`, p.k);
+    b.querySelector('img').src = p.thumbUrl; b.classList.remove('loading');
+  });
+}
+function markShared(){
+  $$('#rollGrid .shot').forEach(b => {
+    const p = FILM.items[+b.dataset.i]; let st = b.querySelector('.st');
+    if (FILM.shared[p.n]){ if (!st){ st = document.createElement('span'); st.className = 'st'; b.appendChild(st) } st.innerHTML = T('Đã chia sẻ', 'Shared') }
+    else if (st) st.remove();
+  });
+}
+$('#rollGrid').addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) lbOpen(FILM.items, +b.dataset.i, rollSide) });
+$('#rollLock').onclick = () => {
+  FILM.items.forEach(p => { if (p.thumbUrl) URL.revokeObjectURL(p.thumbUrl) });
+  Object.assign(FILM, { id:null, man:null, items:[] });
+  $('#roll').hidden = true; $('#fbBox').hidden = true; $('#rollGrid').innerHTML = ''; $('#fFilmCode').value = '';
+  try{ sessionStorage.removeItem('vv-film') }catch(e){}
+  $('#film').scrollIntoView({ behavior:'smooth' });
+};
+$('#rollZip').onclick = async () => {
+  const btn = $('#rollZip'), label = btn.innerHTML; btn.disabled = true;
+  try{
+    const files = [];
+    await pool(FILM.items, 3, async (p, i) => {
+      const u = await VV.open(await VV.rawKey(VV.unb64(p.k)), await fetchBin(`${FILM_BASE}${FILM.id}/p${p.f}.bin`));
+      files[i] = { name: `vivuphieudu_${FILM.id}_${String(p.n).padStart(2, '0')}.jpg`, data: u };
+      btn.innerHTML = T(`Đang chuẩn bị ${files.filter(Boolean).length}/${FILM.items.length}`, `Preparing ${files.filter(Boolean).length}/${FILM.items.length}`);
+    });
+    VV.save(VV.zip(files.filter(Boolean)), `vivuphieudu_${FILM.id}.zip`);
+  }catch(e){ console.warn(e); alert(LL('Chưa tải được, vui lòng thử lại.', 'Download failed, please try again.')) }
+  btn.innerHTML = label; btn.disabled = false;
+};
+
+function rollSide(p, el){
+  const man = FILM.man, shared = FILM.shared[p.n], choice = shared ? 'share' : (FILM.choice[p.n] || 'private');
+  const places = placeNames().map(n => `<option value="${vvEsc(n)}">`).join('');
+  el.innerHTML = `<span class="arc-no">Photo #${p.n} / ${FILM.items.length}</span>
+    <div class="roll-title">${T('Khung hình', 'Frame')} #${p.n}</div>
+    <a class="vv-link" id="lbDl" href="#" download="vivuphieudu_${FILM.id}_${String(p.n).padStart(2, '0')}.jpg">${T('Tải ảnh này', 'Download this photo')}</a>
+    <div class="vseg" role="group" aria-label="Privacy">
+      <button type="button" data-c="private" aria-pressed="${choice === 'private'}">Keep Private</button>
+      <button type="button" data-c="share" aria-pressed="${choice === 'share'}">Share to Archive</button>
+    </div>
+    <div class="vv-msg" id="shareState"></div>
+    <form class="share-form" id="shareForm" novalidate ${choice === 'share' && !shared ? '' : 'hidden'}>
+      <div class="vv-fld"><label for="sTitle">${T('Tên bức ảnh', 'Photo title')}</label><input id="sTitle" maxlength="60" placeholder="${LL('VD: Buổi sáng ở Tả Van', 'e.g. Morning in Tả Van')}"></div>
+      <div class="vv-fld"><label for="sPlace">${T('Địa điểm', 'Location')}</label><input id="sPlace" maxlength="60" list="vvPlaces"><datalist id="vvPlaces">${places}</datalist></div>
+      <div class="vv-fld"><label for="sAuthor">${T('Người chụp (tên hiển thị)', 'Taken by (display name)')}</label><input id="sAuthor" maxlength="40" value="${vvEsc(man.guest || '')}"></div>
+      <div class="vv-fld"><label for="sCap">${T('Cảm nghĩ của bạn về khoảnh khắc này', 'Your thoughts on this moment')}</label><textarea id="sCap" maxlength="300"></textarea></div>
+      <label class="vv-check"><input type="checkbox" id="sOk"><span>${T('Tôi đồng ý đăng ảnh này công khai trên web của vivuphieudu, và những người xuất hiện trong ảnh đều đã đồng ý.', 'I agree to publish this photo on the vivuphieudu website, and everyone in the photo has agreed.')}</span></label>
+      <button class="btn btn-solid" type="submit" id="sBtn">${T('Đăng lên Archive', 'Post to Archive')}</button>
+      <div class="vv-msg" id="sMsg" aria-live="polite"></div>
+    </form>`;
+  p.full().then(u => { const a = el.querySelector('#lbDl'); if (a) a.href = u }).catch(() => {});
+  el.querySelector('#lbDl').addEventListener('click', ev => { if (ev.currentTarget.getAttribute('href') === '#') ev.preventDefault() });
+  const state = el.querySelector('#shareState');
+  const showState = () => {
+    if (FILM.shared[p.n]) state.innerHTML = `${T('Ảnh này đã có trên Archive.', 'This photo is on the Archive.')} <a class="vv-link" href="${fbUrl(FILM.shared[p.n])}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a><br><span style="font-weight:300">${T('Muốn gỡ ảnh, nhắn team qua Zalo.', 'To remove it, message us on Zalo.')}</span>`;
+    else if (!CONFIG.wixClientId && (FILM.choice[p.n] === 'share')) state.innerHTML = T('Tính năng chia sẻ đang được kết nối, bạn quay lại sau nhé.', 'Sharing is being set up, please come back later.');
+    else state.textContent = '';
+  };
+  showState();
+  el.querySelectorAll('.vseg button').forEach(b => b.onclick = () => {
+    if (FILM.shared[p.n]) return;
+    FILM.choice[p.n] = b.dataset.c;
+    el.querySelectorAll('.vseg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    el.querySelector('#shareForm').hidden = b.dataset.c !== 'share' || !CONFIG.wixClientId;
+    showState();
+  });
+  el.querySelector('#shareForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const msg = el.querySelector('#sMsg'), btn = el.querySelector('#sBtn');
+    const title = el.querySelector('#sTitle').value.trim(), author = el.querySelector('#sAuthor').value.trim();
+    msg.className = 'vv-msg bad';
+    if (!title) return msg.textContent = LL('Đặt một cái tên cho bức ảnh nhé.', 'Please give the photo a title.');
+    if (!author) return msg.textContent = LL('Nhập tên người chụp.', 'Please enter who took it.');
+    if (!el.querySelector('#sOk').checked) return msg.textContent = LL('Cần tick đồng ý trước khi đăng.', 'Please tick the consent box first.');
+    btn.disabled = true; msg.className = 'vv-msg'; msg.textContent = LL('Đang đăng...', 'Posting...');
+    try{
+      const res = await wixInsert('Archive', { title, filmId: FILM.id, photoNo: p.n, file: p.f, key: p.k, w: p.w, h: p.h,
+        location: el.querySelector('#sPlace').value.trim(), author, month: man.month || '', tour: man.tour || '',
+        caption: el.querySelector('#sCap').value.trim(), hidden: false, lang: document.documentElement.dataset.lang || 'vi' });
+      const id = res.dataItem.id; FILM.shared[p.n] = id; markShared();
+      el.querySelector('#shareForm').hidden = true; showState();
+      const d = { ...res.dataItem.data, id, thumbUrl: p.thumbUrl, full: p.full, alt: title };
+      ARC.items.unshift(d); ARC.shown = 0; $('#arcGrid').innerHTML = ''; arcMore();
+    }catch(e){ console.warn(e); btn.disabled = false; msg.className = 'vv-msg bad'; msg.textContent = LL('Chưa đăng được do lỗi kết nối. Thử lại sau ít phút.', 'Could not post due to a connection error. Please try again shortly.') }
+  };
+}
+
+/* ---------- góp ý riêng (customer database) ---------- */
+const FB_AREAS = [['Lịch trình', 'Itinerary'], ['Xe di chuyển', 'Transport'], ['Khách sạn', 'Hotel'], ['Ăn uống', 'Meals'], ['Hướng dẫn viên', 'Guide'], ['Máy ảnh và film', 'Camera & film'], ['Thời gian trả ảnh', 'Photo delivery'], ['Giá tour', 'Price']];
+const fbState = { overall:null, nps:null, areas:new Set() };
+$('#fbOverall').innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" data-v="${n}" aria-pressed="false">${n} / 5</button>`).join('');
+$('#fbNps').innerHTML = Array.from({ length:11 }, (_, n) => `<button type="button" data-v="${n}" aria-pressed="false">${n}</button>`).join('');
+$('#fbImprove').innerHTML = FB_AREAS.map(a => `<button type="button" data-v="${a[0]}" aria-pressed="false">${T(a[0], a[1])}</button>`).join('');
+const single = (box, key) => box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fbState[key] = +b.dataset.v; box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)) });
+single($('#fbOverall'), 'overall'); single($('#fbNps'), 'nps');
+$('#fbImprove').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; fbState.areas.has(v) ? fbState.areas.delete(v) : fbState.areas.add(v); b.setAttribute('aria-pressed', fbState.areas.has(v)) });
+function fbDone(){ $('#fbForm').innerHTML = `<div class="roll-title" style="font-size:30px">${T('Cảm ơn bạn đã góp ý!', 'Thank you for your feedback!')}</div><p class="lede">${T('Team vivuphieudu đã nhận được và sẽ đọc kỹ từng ý.', 'Our team has received it and will read every word.')}</p>` }
+$('#fbForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#fbMsg'), btn = $('#fbBtn'); msg.className = 'vv-msg bad';
+  if (fbState.overall == null && fbState.nps == null && !$('#fbLiked').value.trim() && !$('#fbImproveText').value.trim()) return msg.textContent = LL('Bạn chọn mức hài lòng hoặc viết vài dòng góp ý nhé.', 'Please rate the trip or write a few words.');
+  if (!CONFIG.wixClientId) return msg.textContent = LL('Phần góp ý đang được kết nối, bạn quay lại sau nhé.', 'Feedback is being set up, please come back later.');
+  btn.disabled = true; msg.className = 'vv-msg'; msg.textContent = LL('Đang gửi...', 'Sending...');
+  try{
+    await wixInsert('Feedback', { title: FILM.id || '', filmId: FILM.id || '', tour: (FILM.man && FILM.man.tour) || '', overall: fbState.overall, nps: fbState.nps,
+      liked: $('#fbLiked').value.trim(), improveAreas: [...fbState.areas], improveText: $('#fbImproveText').value.trim(),
+      nextTrip: $('#fbNext').value.trim(), contact: $('#fbContact').value.trim(), consent: $('#fbConsent').checked, lang: document.documentElement.dataset.lang || 'vi' });
+    try{ localStorage.setItem('vv-fb-' + FILM.id, '1') }catch(e){}
+    fbDone();
+  }catch(err){ console.warn(err); btn.disabled = false; msg.className = 'vv-msg bad'; msg.textContent = LL('Chưa gửi được do lỗi kết nối. Thử lại sau ít phút.', 'Could not send due to a connection error. Please try again shortly.') }
+});
+
+/* mở sẵn từ link "Your Sa Pa Film is Ready!" (?film=ID), hoặc phiên đang mở */
+(function filmDeepLink(){
+  const q = new URLSearchParams(location.search).get('film');
+  if (q) $('#fFilmId').value = VV.normId(q);
+  let s = null; try{ s = JSON.parse(sessionStorage.getItem('vv-film') || 'null') }catch(e){}
+  if (s && (!q || VV.normId(q) === s.id)){ $('#fFilmId').value = s.id; $('#fFilmCode').value = s.code; openRoll(s.id, s.code).then(showRoll).catch(() => {}) }
+  else if (q) setTimeout(() => { $('#film').scrollIntoView(); $('#fFilmCode').focus({ preventScroll:true }) }, 400);
+})();
+loadArchive();
+
+/* =========================================================
+   PLAYBOOK: sổ chiến thuật, cần tên đăng nhập và mật khẩu
+   Nội dung mã hóa trong playbook.bin, chỉ giải mã được khi đúng tài khoản.
+   ========================================================= */
+function pbMd(s){
+  const out = []; let list = null, para = [];
+  const inline = t => vvEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const flushP = () => { if (para.length){ out.push(`<p>${para.map(inline).join('<br>')}</p>`); para = [] } };
+  const flushL = () => { if (list){ out.push(`<ul>${list.map(x => `<li>${inline(x)}</li>`).join('')}</ul>`); list = null } };
+  String(s || '').split('\n').forEach(line => {
+    const t = line.trimEnd();
+    if (/^##\s+/.test(t)){ flushP(); flushL(); out.push(`<h4>${inline(t.replace(/^##\s+/, ''))}</h4>`) }
+    else if (/^\s*-\s+/.test(t)){ flushP(); (list = list || []).push(t.replace(/^\s*-\s+/, '')) }
+    else if (!t.trim()){ flushP(); flushL() }
+    else { flushL(); para.push(t) }
+  });
+  flushP(); flushL(); return out.join('');
+}
+function pbRender(data){
+  const secs = data.sections || [];
+  $('#pbRead').innerHTML = `<nav class="pb-toc" aria-label="Mục lục">${secs.map((s, i) => `<a href="#pb-s${i}">${vvEsc(s.h)}</a>`).join('')}</nav>
+    <article class="pb-doc"><h1>${vvEsc(data.title || 'Playbook')}</h1>
+      ${data.updated ? `<div class="roll-sub">${T('Cập nhật', 'Updated')} ${new Date(data.updated).toLocaleDateString('vi-VN')}</div>` : ''}
+      ${secs.map((s, i) => `<section class="pb-sec" id="pb-s${i}"><h2>${vvEsc(s.h)}</h2>${pbMd(s.body)}</section>`).join('')}
+    </article>`;
+  $('#pbRead').querySelectorAll('.pb-toc a').forEach(a => a.onclick = ev => { ev.preventDefault(); $(a.getAttribute('href')).scrollIntoView({ behavior:'smooth' }) });
+  $('#pbLoginBox').hidden = true; $('#pbRead').hidden = false; $('#pbLogout').hidden = false;
+}
+function pbShow(){ $('#pb').hidden = false; document.body.style.overflow = 'hidden'; if (!$('#pbLoginBox').hidden) setTimeout(() => $('#pbUser').focus(), 50) }
+function pbHide(){ $('#pb').hidden = true; document.body.style.overflow = ''; if (location.hash === '#playbook') history.replaceState(null, '', location.pathname + location.search) }
+$('#pbClose').onclick = pbHide;
+$('#pbLogout').onclick = () => { $('#pbRead').innerHTML = ''; $('#pbRead').hidden = true; $('#pbLoginBox').hidden = false; $('#pbLogout').hidden = true; $('#pbPass').value = '' };
+$('#pbOpenLink').onclick = pbShow;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pb').hidden) pbHide() });
+if (location.hash === '#playbook') pbShow();
+addEventListener('hashchange', () => { if (location.hash === '#playbook') pbShow() });
+$('#pbForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#ePb'), btn = $('#pbBtn'); err.textContent = ''; btn.disabled = true;
+  try{
+    const r = await fetch('playbook.bin', { cache:'no-cache' });
+    if (!r.ok) throw new Error('nofile');
+    const { data } = await VV.pbOpen(await r.json(), $('#pbUser').value, $('#pbPass').value);
+    pbRender(data);
+  }catch(ex){ err.textContent = ex.message === 'nofile' ? LL('Sổ chưa được tạo trên web.', 'The playbook has not been published yet.') : LL('Sai tên đăng nhập hoặc mật khẩu.', 'Wrong username or password.') }
+  btn.disabled = false;
+});
 
 /* init */
 fillPhotos();

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Film Desk | vivuphieudu (nội bộ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#0A3323;--midnight:#105666;--moss:#839958;--rose:#D3968C;--rust:#93493F;--paper:#FBFFE3;--paper-2:#F3FFCB;--lime:#EBFFA8;--line:rgba(10,51,35,.18);--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--dark);font-family:Unbounded,system-ui,sans-serif;font-weight:300;font-size:14px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:32px clamp(18px,4vw,48px) 80px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1.5px solid var(--dark);padding-bottom:18px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1;margin:0}
+.eyebrow{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--midnight)}
+.note{font-size:12.5px;color:#2D4B3D}
+.tabs{display:flex;gap:8px;margin:26px 0 22px}
+.tabs button{font:inherit;font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding:11px 18px;border:1.5px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;transition:background-color .2s ease,transform .14s var(--ease-out)}
+.tabs button[aria-selected="true"]{background:var(--dark);color:#fff}
+button:active{transform:scale(.97)}
+.card{background:#fff;border:1.5px solid var(--dark);padding:clamp(20px,3vw,32px);margin-bottom:22px}
+.card h2{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 22px}
+label{display:block;font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:.025em;color:#1E4232;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:14px;color:var(--dark);background:var(--paper);border:1.5px solid rgba(10,51,35,.3);padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--dark)}
+textarea{min-height:140px;resize:vertical;line-height:1.6}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.02em;padding:12px 20px;border:1.5px solid var(--dark);background:var(--dark);color:#fff;cursor:pointer;transition:transform .14s var(--ease-out),opacity .2s ease}
+.btn.ghost{background:#fff;color:var(--dark)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.drop{margin-top:14px;border:1.5px dashed var(--midnight);background:var(--paper-2);padding:26px;text-align:center;cursor:pointer;transition:background-color .2s ease}
+.drop.over{background:var(--lime)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:14px}
+.thumbs figure{margin:0;position:relative;aspect-ratio:3/2;background:var(--paper-2);overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs b{position:absolute;left:4px;top:3px;font-size:10px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.bar{height:8px;background:var(--paper-2);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--midnight);transition:width .2s ease}
+.out{background:var(--lime);border-color:var(--dark)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;margin:12px 0}
+.kv dt{font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+.kv dd{margin:0;font-weight:500;font-size:16px;word-break:break-all}
+ol.steps{padding-left:20px;margin:10px 0 0}
+ol.steps li{margin:4px 0}
+.err{color:var(--rust);font-weight:500;font-size:13px;margin-top:10px;min-height:1em}
+.sec-item{border:1.5px solid var(--line);padding:14px;margin-top:12px;background:var(--paper)}
+.sec-item .row{margin-top:8px}
+.mini{font:inherit;font-size:11px;padding:6px 10px;border:1px solid var(--dark);background:#fff;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;font-size:13px;vertical-align:middle}
+th{font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:.02em}
+td input{padding:7px 9px}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;background:var(--paper-2);border:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="eyebrow">vivuphieudu's tour | nội bộ</div><h1>Film Desk</h1></div>
+    <p class="note" style="max-width:46ch;margin:0">Trang dành cho team. Mọi thao tác mã hóa chạy ngay trên máy bạn, ảnh gốc không được gửi đi đâu. Không chia sẻ link trang này cho khách.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" data-tab="film" aria-selected="true">1. Tạo cuộn film</button>
+    <button type="button" data-tab="pb" aria-selected="false">2. Sổ chiến thuật (Playbook)</button>
+  </div>
+
+  <!-- ============ TẠO CUỘN FILM ============ -->
+  <section id="tab-film">
+    <div class="card">
+      <h2>Tạo cuộn film cho khách</h2>
+      <p class="note">Sau khi tráng và scan, kéo toàn bộ ảnh của một máy vào đây. Trang sẽ thu nhỏ ảnh cho web (cạnh dài 2400 px), mã hóa từng ảnh, rồi tạo Film ID và mã truy cập riêng cho khách.</p>
+      <div class="grid2">
+        <div><label for="fTour">Mã tour (Tour Code)</label><input id="fTour" placeholder="VD: SP-2611-A"></div>
+        <div><label for="fMonth">Tháng đi tour</label><input id="fMonth" type="month"></div>
+        <div><label for="fGuest">Tên khách giữ máy (hiện là "Taken by ...")</label><input id="fGuest" placeholder="VD: Minh"></div>
+      </div>
+      <label>Ảnh đã scan (JPEG hoặc PNG, sắp theo tên file)</label>
+      <div class="drop" id="drop" tabindex="0">Kéo thả ảnh vào đây hoặc bấm để chọn<input id="fFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="row"><button class="btn" id="mkFilm" type="button" disabled>Mã hóa và tạo cuộn</button><span class="note" id="mkInfo"></span></div>
+      <div class="bar" hidden id="bar"><i></i></div>
+      <div class="err" id="mkErr"></div>
+    </div>
+
+    <div class="card out" id="filmOut" hidden>
+      <h2>Cuộn film đã sẵn sàng</h2>
+      <dl class="kv">
+        <dt>Film ID</dt><dd id="oId"></dd>
+        <dt>Mã truy cập</dt><dd id="oCode"></dd>
+        <dt>Số ảnh</dt><dd id="oN"></dd>
+      </dl>
+      <p class="note"><b>Lưu Film ID và mã truy cập vào bảng quản lý của team ngay.</b> Mã không lưu ở đâu khác. Mất mã thì phải tạo lại cuộn.</p>
+      <div class="row">
+        <button class="btn" id="dlZip" type="button">Tải file .zip để đưa lên GitHub</button>
+        <button class="btn ghost" id="cpMsg" type="button">Sao chép tin nhắn gửi khách</button>
+      </div>
+      <label for="oMsg">Tin nhắn gửi khách (Zalo, email)</label>
+      <textarea id="oMsg" readonly></textarea>
+      <label>Đưa lên web</label>
+      <ol class="steps">
+        <li>Giải nén file .zip vừa tải. Bạn sẽ có thư mục <b>films</b>, trong đó có thư mục mang tên Film ID.</li>
+        <li>Mở repo GitHub của web, bấm <b>Add file</b>, chọn <b>Upload files</b>.</li>
+        <li>Kéo cả thư mục <b>films</b> vào, bấm <b>Commit changes</b>. GitHub nhận tối đa 100 file mỗi lần, tức khoảng 2 cuộn.</li>
+        <li>Đợi khoảng 1 đến 2 phút để GitHub Pages cập nhật, rồi gửi tin nhắn cho khách.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PLAYBOOK ============ -->
+  <section id="tab-pb" hidden>
+    <div class="card" id="pbLogin">
+      <h2>Mở sổ để chỉnh sửa</h2>
+      <p class="note" id="pbStatus">Đang kiểm tra file playbook.bin trên web...</p>
+      <div id="pbLoginForm" hidden>
+        <div class="grid2">
+          <div><label for="pbU">Tên đăng nhập</label><input id="pbU" autocomplete="username"></div>
+          <div><label for="pbP">Mật khẩu</label><input id="pbP" type="password" autocomplete="current-password"></div>
+        </div>
+        <div class="row"><button class="btn" id="pbOpenBtn" type="button">Mở sổ</button></div>
+      </div>
+      <div class="row"><button class="btn ghost" id="pbNew" type="button">Tạo sổ mới</button></div>
+      <div class="err" id="pbErr"></div>
+    </div>
+
+    <div class="card" id="pbEditor" hidden>
+      <h2>Nội dung sổ</h2>
+      <p class="note">Mỗi mục có tiêu đề và nội dung. Trong nội dung: dòng bắt đầu bằng "- " là gạch đầu dòng, "## " là tiêu đề nhỏ, chữ trong **hai dấu sao** là in đậm.</p>
+      <label for="pbTitle">Tên sổ</label><input id="pbTitle">
+      <div id="pbSecs"></div>
+      <div class="row"><button class="mini" id="pbAddSec" type="button">+ Thêm mục</button></div>
+
+      <h2 style="margin-top:30px">Tài khoản được mở sổ</h2>
+      <p class="note" id="pbAccNote">Tài khoản cũ để trống mật khẩu nghĩa là giữ nguyên. Nếu xóa bớt tài khoản, sổ sẽ đổi khóa và bạn cần nhập lại mật khẩu cho mọi tài khoản còn lại.</p>
+      <table><thead><tr><th>Tên đăng nhập</th><th>Mật khẩu</th><th></th></tr></thead><tbody id="pbAcc"></tbody></table>
+      <div class="row"><button class="mini" id="pbAddAcc" type="button">+ Thêm tài khoản</button></div>
+
+      <div class="row"><button class="btn" id="pbSave" type="button">Mã hóa và tải playbook.bin</button></div>
+      <div class="err" id="pbSaveErr"></div>
+      <p class="note">Tải xong, vào repo GitHub, bấm <b>Add file</b>, <b>Upload files</b>, kéo file <b>playbook.bin</b> vào (thay file cũ), rồi <b>Commit changes</b>.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+/* =========================================================
+   VV: mã hóa ảnh film và sổ chiến thuật (AES-GCM 256, khóa từ PBKDF2-SHA256), nén zip.
+   Dùng chung cho index.html và desk.html. Chạy hoàn toàn trên trình duyệt.
+   ========================================================= */
+const VV = (() => {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s) };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const rand = n => crypto.getRandomValues(new Uint8Array(n));
+  const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  const code = n => [...rand(n)].map(x => B32[x & 31]).join('');
+  const normCode = s => String(s || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+  const normId = s => String(s || '').toUpperCase().replace(/[^0-9A-Z-]/g, '');
+  async function pbkdf(secret, salt, iter = 200000){
+    const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name:'PBKDF2', salt: typeof salt === 'string' ? enc.encode(salt) : salt, iterations: iter, hash:'SHA-256' },
+      base, { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+  }
+  const rawKey = u8 => crypto.subtle.importKey('raw', u8, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  async function seal(key, data){
+    const iv = rand(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, data));
+    const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+  }
+  async function open(key, buf){
+    const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    return new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv: u.subarray(0, 12) }, key, u.subarray(12)));
+  }
+  const filmKey = (id, accessCode) => pbkdf(normCode(accessCode), 'vivuphieudu/film/' + normId(id));
+  const sha = async s => b64(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s))));
+  /* zip không nén (ảnh JPEG đã nén sẵn) */
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })();
+  const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0 };
+  function zip(files){
+    const parts = [], cen = []; let off = 0;
+    const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    for (const f of files){
+      const name = enc.encode(f.name), data = f.data, c = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true);
+      h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, tm, true); ch.setUint16(14, dt, true);
+      ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      cen.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + data.length;
+    }
+    const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type:'application/zip' });
+  }
+  function save(blob, name){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 2000);
+  }
+  /* sổ chiến thuật: nội dung mã hóa bằng khóa ngẫu nhiên CK; mỗi tài khoản giữ một bản CK bọc bằng khóa từ tên đăng nhập + mật khẩu */
+  const userKey = (user, pass, salt, h) => pbkdf(String(user).trim().toLowerCase() + '\n' + pass, salt + ':' + h, 250000);
+  async function pbOpen(file, user, pass){
+    const h = await sha(String(user).trim().toLowerCase());
+    const w = (file.users || []).find(x => x.h === h); if (!w) throw new Error('nouser');
+    const ck = await open(await userKey(user, pass, file.salt, h), unb64(w.w));
+    const data = JSON.parse(dec.decode(await open(await rawKey(ck), unb64(file.data))));
+    return { ck, data };
+  }
+  return { enc, dec, b64, unb64, rand, code, normCode, normId, pbkdf, rawKey, seal, open, filmKey, sha, zip, save, userKey, pbOpen };
+})();
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE = new URL('./', location.href).href;
+$$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); $('#tab-film').hidden = b.dataset.tab !== 'film'; $('#tab-pb').hidden = b.dataset.tab !== 'pb' });
+
+/* ---------------- TẠO CUỘN FILM ---------------- */
+const now = new Date(); $('#fMonth').value = now.toISOString().slice(0, 7);
+let files = [], out = null;
+function setFiles(list){
+  files = [...list].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type)).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric:true }));
+  $('#thumbs').innerHTML = files.map((f, i) => `<figure><img alt="" src="${URL.createObjectURL(f)}"><b>${i + 1}</b></figure>`).join('');
+  $('#mkFilm').disabled = !files.length;
+  $('#mkInfo').textContent = files.length ? files.length + ' ảnh' : '';
+}
+const drop = $('#drop');
+drop.onclick = () => $('#fFiles').click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#fFiles').click() } };
+$('#fFiles').onchange = e => setFiles(e.target.files);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over') };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); setFiles(e.dataTransfer.files) };
+
+async function toJpeg(file, max, q){
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h); bmp.close && bmp.close();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+  return { data: new Uint8Array(await blob.arrayBuffer()), w, h };
+}
+$('#mkFilm').onclick = async () => {
+  $('#mkErr').textContent = ''; $('#filmOut').hidden = true;
+  const btn = $('#mkFilm'); btn.disabled = true; $('#bar').hidden = false; const bar = $('#bar i'); bar.style.width = '0';
+  try{
+    const month = $('#fMonth').value || now.toISOString().slice(0, 7);
+    const id = 'SP' + month.slice(2, 4) + month.slice(5, 7) + '-' + VV.code(4);
+    const raw = VV.code(10), accessCode = raw.slice(0, 5) + '-' + raw.slice(5);
+    const pad = n => String(n).padStart(files.length > 99 ? 3 : 2, '0');
+    const zipFiles = [], photos = [];
+    for (let i = 0; i < files.length; i++){
+      const n = i + 1, k = VV.rand(32), key = await VV.rawKey(k);
+      const full = await toJpeg(files[i], 2400, .88), thumb = await toJpeg(files[i], 640, .8);
+      zipFiles.push({ name:`films/${id}/p${pad(n)}.bin`, data: await VV.seal(key, full.data) });
+      zipFiles.push({ name:`films/${id}/t${pad(n)}.bin`, data: await VV.seal(key, thumb.data) });
+      photos.push({ n, f: pad(n), k: VV.b64(k), w: full.w, h: full.h });
+      bar.style.width = Math.round((i + 1) / files.length * 100) + '%';
+    }
+    const manifest = { v:1, id, tour: $('#fTour').value.trim(), month, guest: $('#fGuest').value.trim(), created: new Date().toISOString(), photos };
+    zipFiles.push({ name:`films/${id}/manifest.bin`, data: await VV.seal(await VV.filmKey(id, accessCode), VV.enc.encode(JSON.stringify(manifest))) });
+    out = { id, accessCode, zip: VV.zip(zipFiles), n: files.length };
+    const link = SITE + '?film=' + id + '#film';
+    $('#oId').textContent = id; $('#oCode').textContent = accessCode; $('#oN').textContent = files.length;
+    $('#oMsg').value = `Your Sa Pa Film is Ready!\nCuộn film Sa Pa của bạn đã tráng xong.\n\nXem và tải ảnh tại: ${link}\nFilm ID: ${id}\nMã truy cập: ${accessCode}\n\nBạn có thể giữ ảnh ở chế độ riêng tư, hoặc chọn vài tấm để chia sẻ lên Film Memory Archive của vivuphieudu.\n\n---\nView and download your photos: ${link}\nFilm ID: ${id}\nAccess code: ${accessCode}`;
+    $('#filmOut').hidden = false; $('#filmOut').scrollIntoView({ behavior:'smooth', block:'start' });
+  }catch(err){ console.error(err); $('#mkErr').textContent = 'Không xử lý được ảnh: ' + err.message }
+  btn.disabled = false;
+};
+$('#dlZip').onclick = () => out && VV.save(out.zip, `film_${out.id}.zip`);
+$('#cpMsg').onclick = async () => { try{ await navigator.clipboard.writeText($('#oMsg').value); $('#cpMsg').textContent = 'Đã sao chép' }catch(e){ $('#oMsg').select() } };
+
+/* ---------------- PLAYBOOK ---------------- */
+let pb = null;   // { file, ck, accounts:[{user, existing}] , removed:false }
+const TEMPLATE = { title:'Sổ chiến thuật vivuphieudu', sections:[
+  { h:'1. Quy trình dẫn tour 3N2Đ', body:'(Team điền nội dung)' },
+  { h:'2. Kịch bản từng điểm dừng', body:'(Team điền nội dung)' },
+  { h:'3. Máy ảnh film dùng một lần (dispo cam)', body:'(Team điền nội dung)' },
+  { h:'4. Xử lý tình huống', body:'(Team điền nội dung)' },
+  { h:'5. Liên hệ khẩn cấp', body:'(Team điền nội dung)' }
+]};
+(async () => {
+  try{
+    const r = await fetch('playbook.bin', { cache:'no-store' });
+    if (r.ok){ pb = { file: await r.json() }; $('#pbStatus').textContent = 'Đã có sổ trên web. Đăng nhập bằng một tài khoản có quyền để chỉnh sửa.'; $('#pbLoginForm').hidden = false }
+    else $('#pbStatus').textContent = 'Web chưa có sổ. Bấm "Tạo sổ mới" để bắt đầu.';
+  }catch(e){ $('#pbStatus').textContent = 'Chưa đọc được file playbook.bin (mở trang này trên web đã đăng, không mở file trên máy). Vẫn có thể tạo sổ mới.' }
+})();
+function secRow(s){
+  const d = document.createElement('div'); d.className = 'sec-item';
+  d.innerHTML = `<input class="sh" placeholder="Tiêu đề mục" value="${esc(s.h)}"><textarea class="sb" placeholder="Nội dung">${esc(s.body)}</textarea>
+    <div class="row"><button class="mini" data-act="up" type="button">Lên</button><button class="mini" data-act="down" type="button">Xuống</button><button class="mini" data-act="del" type="button">Xóa mục</button></div>`;
+  d.onclick = e => { const a = e.target.dataset.act; if (!a) return;
+    if (a === 'del' && confirm('Xóa mục này?')) d.remove();
+    if (a === 'up' && d.previousElementSibling) d.parentNode.insertBefore(d, d.previousElementSibling);
+    if (a === 'down' && d.nextElementSibling) d.parentNode.insertBefore(d.nextElementSibling, d) };
+  return d;
+}
+function accRow(a){
+  const tr = document.createElement('tr'); tr.dataset.existing = a.existing ? '1' : '';
+  tr.innerHTML = `<td><input class="au" value="${esc(a.user || '')}" ${a.existing ? 'readonly' : ''} placeholder="vd: huongdanvien1"></td>
+    <td><input class="ap" type="password" placeholder="${a.existing ? 'Để trống để giữ nguyên' : 'Mật khẩu (ít nhất 10 ký tự)'}" autocomplete="new-password"></td>
+    <td><button class="mini" type="button">Xóa</button></td>`;
+  tr.querySelector('button').onclick = () => { if (tr.dataset.existing) pb.removed = true; tr.remove() };
+  return tr;
+}
+function openEditor(data){
+  $('#pbTitle').value = data.title || '';
+  $('#pbSecs').innerHTML = ''; (data.sections || []).forEach(s => $('#pbSecs').appendChild(secRow(s)));
+  $('#pbAcc').innerHTML = ''; (data.accounts || []).forEach(u => $('#pbAcc').appendChild(accRow({ user:u, existing:true })));
+  if (!(data.accounts || []).length) $('#pbAcc').appendChild(accRow({}));
+  $('#pbEditor').hidden = false; $('#pbEditor').scrollIntoView({ behavior:'smooth' });
+}
+$('#pbOpenBtn').onclick = async () => {
+  $('#pbErr').textContent = '';
+  try{ const r = await VV.pbOpen(pb.file, $('#pbU').value, $('#pbP').value); pb.ck = r.ck; pb.removed = false; openEditor(r.data) }
+  catch(e){ $('#pbErr').textContent = 'Sai tên đăng nhập hoặc mật khẩu.' }
+};
+$('#pbNew').onclick = () => {
+  if (pb && pb.file && !confirm('Tạo sổ mới sẽ thay toàn bộ sổ cũ khi bạn tải lên. Tiếp tục?')) return;
+  pb = { file:null, ck:null, removed:false }; openEditor(TEMPLATE);
+};
+$('#pbAddSec').onclick = () => $('#pbSecs').appendChild(secRow({ h:'', body:'' }));
+$('#pbAddAcc').onclick = () => $('#pbAcc').appendChild(accRow({}));
+$('#pbSave').onclick = async () => {
+  const err = $('#pbSaveErr'); err.textContent = '';
+  const rows = $$('#pbAcc tr').map(tr => ({ user: tr.querySelector('.au').value.trim(), pass: tr.querySelector('.ap').value, existing: !!tr.dataset.existing }));
+  if (!rows.length) return err.textContent = 'Cần ít nhất một tài khoản.';
+  const names = rows.map(r => r.user.toLowerCase());
+  if (names.some(n => !n) || new Set(names).size !== names.length) return err.textContent = 'Tên đăng nhập không được trống hoặc trùng nhau.';
+  const rotate = !pb.ck || pb.removed;
+  for (const r of rows){
+    if ((!r.existing || rotate) && r.pass.length < 10) return err.textContent = rotate && r.existing ? `Sổ sẽ đổi khóa: nhập lại mật khẩu cho "${r.user}".` : `Mật khẩu của "${r.user}" cần ít nhất 10 ký tự.`;
+    if (r.pass && r.pass.length < 10) return err.textContent = `Mật khẩu của "${r.user}" cần ít nhất 10 ký tự.`;
+  }
+  const btn = $('#pbSave'); btn.disabled = true; btn.textContent = 'Đang mã hóa...';
+  try{
+    const ck = rotate ? VV.rand(32) : pb.ck;
+    const salt = rotate || !pb.file ? VV.b64(VV.rand(16)) : pb.file.salt;
+    const old = rotate || !pb.file ? [] : pb.file.users;
+    const users = [];
+    for (const r of rows){
+      const h = await VV.sha(r.user.toLowerCase());
+      if (r.pass){ users.push({ h, w: VV.b64(await VV.seal(await VV.userKey(r.user, r.pass, salt, h), ck)) }) }
+      else { const o = old.find(x => x.h === h); if (o) users.push(o) }
+    }
+    const data = { title: $('#pbTitle').value.trim() || 'Playbook', updated: new Date().toISOString(), accounts: rows.map(r => r.user),
+      sections: $$('#pbSecs .sec-item').map(d => ({ h: d.querySelector('.sh').value.trim(), body: d.querySelector('.sb').value })).filter(s => s.h || s.body.trim()) };
+    const file = { v:1, salt, users, data: VV.b64(await VV.seal(await VV.rawKey(ck), VV.enc.encode(JSON.stringify(data)))) };
+    VV.save(new Blob([JSON.stringify(file)], { type:'application/octet-stream' }), 'playbook.bin');
+    pb = { file, ck, removed:false };
+    $$('#pbAcc tr').forEach(tr => { tr.dataset.existing = '1'; tr.querySelector('.au').readOnly = true; const p = tr.querySelector('.ap'); p.value = ''; p.placeholder = 'Để trống để giữ nguyên' });
+  }catch(e){ console.error(e); err.textContent = 'Không mã hóa được: ' + e.message }
+  btn.disabled = false; btn.textContent = 'Mã hóa và tải playbook.bin';
+};
+</script>
+</body>
+</html>
