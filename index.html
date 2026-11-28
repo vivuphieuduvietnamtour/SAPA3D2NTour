@@ -870,9 +870,9 @@ html.editing .frame .temp{display:block}
 .arc-meta{padding:16px 18px 18px}
 .arc-no{display:block;font-family:var(--cond);font-weight:500;font-size:10.4px;letter-spacing:.025em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
 .arc-title{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.12;color:var(--dark);margin:0 0 12px}
-.arc-line{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.arc-line{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
 .arc-line+.arc-line{margin-top:4px}
-.arc-line svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--midnight);stroke-width:1.6}
+.arc-line svg{width:15px;height:15px;margin-top:.2em;flex:none;fill:none;stroke:var(--midnight);stroke-width:1.6}
 .arc-quote{margin:14px 0 0;padding-left:12px;border-left:2px solid var(--rose);font-size:13.5px;line-height:1.65;color:var(--ink)}
 .vv-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--cond);font-size:10.4px;font-weight:500;letter-spacing:.025em;text-transform:uppercase;color:var(--midnight);background:none;border:0;border-bottom:1.5px solid currentColor;padding:2px 0;cursor:pointer;text-decoration:none}
 .arc-empty{column-span:all;border:1.5px dashed var(--midnight);background:var(--paper-2);padding:clamp(28px,4vw,48px);text-align:center;color:var(--ink-2)}
@@ -2555,8 +2555,11 @@ const wixInsert = (col, data) => wixData('items', { dataCollectionId: col, dataI
 const LL = (vi, en) => document.documentElement.dataset.lang === 'en' ? en : vi;
 const vvEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+const ICON_USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>';
+const ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 const ICON_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
 const MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtMonthLine = m => { if (!/^\d{4}-\d{2}$/.test(m || '')) return ''; const [y, mo] = m.split('-'); return T(`Tháng ${+mo}/${y}`, `${MON_EN[+mo - 1]} ${y}`) };
 const fmtMonth = m => { if (!/^\d{4}-\d{2}$/.test(m || '')) return ''; const [y, mo] = m.split('-'); return T(`tháng ${+mo}/${y}`, `${MON_EN[+mo - 1]} ${y}`) };
 const FILM_BASE = CONFIG.filmBase || 'films/';
 const SITE_URL = () => CONFIG.siteUrl || (location.origin + location.pathname);
@@ -2620,7 +2623,9 @@ function arcCardHtml(d, idx){
       <span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
       <div class="arc-title">“${vvEsc(d.title)}”</div>
       ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
-      <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}${VV_CAMS[d.camera] ? ', ' + VV_CAMS[d.camera].short : ''}</span></div>
+      <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
+      ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
+      ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
       ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
       <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>
     </div></article>`;
@@ -2659,7 +2664,9 @@ function arcSide(d, el){
   el.innerHTML = `<span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
     <div class="roll-title">“${vvEsc(d.title)}”</div>
     ${d.location ? `<div class="arc-line">${ICON_PIN}<span>${vvEsc(d.location)}</span></div>` : ''}
-    <div class="arc-line">${ICON_CAM}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}${d.month ? ', ' + fmtMonth(d.month) : ''}${VV_CAMS[d.camera] ? ', ' + VV_CAMS[d.camera].short : ''}</span></div>
+    <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
+      ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
+      ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
     ${d.caption ? `<p class="arc-quote">${vvEsc(d.caption)}</p>` : ''}
     <a class="vv-link" href="${fbUrl(d.id)}" target="_blank" rel="noopener">${T('Chia sẻ lên Facebook', 'Share on Facebook')}</a>`;
 }
