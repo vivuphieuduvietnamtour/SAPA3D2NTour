@@ -987,6 +987,26 @@ html.editing .frame .temp{display:block}
 .arc-map{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,51,35,.35);text-underline-offset:3px;transition:color .2s ease,text-decoration-color .2s ease}
 @media (hover:hover) and (pointer:fine){.arc-map:hover{color:var(--dark);text-decoration-color:currentColor}}
 .arc-map::after{content:"\2197";display:inline-block;margin-left:4px;font-size:.85em;opacity:.6}
+
+/* ô địa điểm trong form chia sẻ */
+.pl-box{position:relative}
+.place-list{position:absolute;left:0;right:0;top:calc(100% - 1.5px);z-index:5;max-height:260px;overflow:auto;margin:0;padding:6px 0;list-style:none;background:#fff;border:1.5px solid var(--dark);box-shadow:0 18px 30px -18px rgba(10,51,35,.45)}
+.place-list[hidden]{display:none}
+.place-list li{padding:8px 12px;font-size:13.5px;line-height:1.35;cursor:pointer}
+.place-list li small{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px}
+.place-list li.on,.place-list li[role=option]:hover{background:var(--paper)}
+.place-list .pl-head{padding:8px 12px 4px;font-family:var(--cond);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);cursor:default}
+.place-list .pl-state{font-size:12.5px;color:var(--ink-2);cursor:default}
+.place-pin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+.place-pin[hidden]{display:none}
+.place-pin svg{width:14px;height:14px;fill:none;stroke:var(--midnight);stroke-width:1.6}
+.place-pin button{font-size:12px}
+.place-paste{margin-top:10px;font-size:12.5px}
+.place-paste summary{cursor:pointer;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;width:max-content}
+.place-paste input{margin-top:8px}
+.vv-hint{font-size:11.5px;color:var(--ink-2);margin-top:6px;min-height:0}
+.vv-hint.bad{color:#B3261E}
+.place-pin .vv-link{margin-top:0}
 </style>
 </head>
 <body>
@@ -2560,7 +2580,25 @@ const LL = (vi, en) => document.documentElement.dataset.lang === 'en' ? en : vi;
 const vvEsc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
 /* Địa điểm mở Google Maps. Thêm "Sa Pa, Lào Cai" nếu khách chưa ghi để tìm đúng nơi. */
-const mapUrl = loc => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/sa\s*pa|lào cai|lao cai/i.test(loc) ? loc : loc + ', Sa Pa, Lào Cai');
+const MAPS_OK = /^https:\/\/((www\.)?google\.(com|com\.vn)\/maps|maps\.google\.(com|com\.vn)\/|maps\.app\.goo\.gl\/|goo\.gl\/maps\/)/i;
+const textMap = loc => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/sa\s*pa|lào cai|lao cai/i.test(loc) ? loc : loc + ', Sa Pa, Lào Cai');
+const mapUrl = (loc, d) => {
+  d = d || {};
+  if (d.mapUrl && MAPS_OK.test(d.mapUrl)) return d.mapUrl;
+  if (isFinite(+d.lat) && isFinite(+d.lng) && d.lat !== '' && d.lng !== '' && d.lat != null) return 'https://www.google.com/maps/search/?api=1&query=' + (+d.lat).toFixed(6) + ',' + (+d.lng).toFixed(6);
+  return textMap(loc);
+};
+/* Tìm địa điểm trên bản đồ: OpenStreetMap Nominatim (miễn phí, không cần khóa). Ưu tiên khu vực Sa Pa, Lào Cai. */
+const placeCache = {};
+async function searchPlaces(q){
+  q = q.trim(); if (q.length < 3) return [];
+  if (placeCache[q]) return placeCache[q];
+  const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=vn&accept-language=vi&viewbox=103.70,22.55,104.05,22.20&q=' + encodeURIComponent(q);
+  const r = await fetch(u, { headers: { 'Accept': 'application/json' } });
+  if (!r.ok) throw new Error('nominatim ' + r.status);
+  const list = (await r.json()).map(x => ({ name: x.name || String(x.display_name).split(',')[0], addr: String(x.display_name || '').split(',').slice(1, 4).join(',').trim(), lat: +x.lat, lng: +x.lon }));
+  return (placeCache[q] = list);
+}
 const ICON_USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></svg>';
 const ICON_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 const ICON_CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7l1.5-3h4l1.5 3"/><circle cx="12" cy="13.5" r="3.4"/></svg>';
@@ -2586,6 +2624,7 @@ async function pool(items, n, fn){
     while (i < items.length){ const k = i++; try{ await fn(items[k], k) }catch(e){ console.warn('vivu', e) } }
   }));
 }
+const vvNorm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
 const placeNames = () => [...new Set(PLACES.map(p => LL(p.vi, p.en)))];
 
 /* ---------- xem ảnh lớn ---------- */
@@ -2628,7 +2667,7 @@ function arcCardHtml(d, idx){
     <div class="arc-meta">
       <span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
       <div class="arc-title">“${vvEsc(d.title)}”</div>
-      ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${mapUrl(d.location)}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
+      ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${vvEsc(mapUrl(d.location, d))}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
       <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
       ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
       ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
@@ -2669,7 +2708,7 @@ async function loadArchive(){
 function arcSide(d, el){
   el.innerHTML = `<span class="arc-no">Photo #${vvEsc(d.photoNo)}</span>
     <div class="roll-title">“${vvEsc(d.title)}”</div>
-    ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${mapUrl(d.location)}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
+    ${d.location ? `<div class="arc-line">${ICON_PIN}<a class="arc-map" href="${vvEsc(mapUrl(d.location, d))}" target="_blank" rel="noopener" title="${LL('Mở trên Google Maps', 'Open in Google Maps')}">${vvEsc(d.location)}</a></div>` : ''}
     <div class="arc-line">${ICON_USER}<span>${T('Chụp bởi', 'Taken by')} ${vvEsc(d.author)}</span></div>
       ${d.month ? `<div class="arc-line">${ICON_CAL}<span>${fmtMonthLine(d.month)}</span></div>` : ''}
       ${VV_CAMS[d.camera] ? `<div class="arc-line">${ICON_CAM}<span>${T(VV_CAMS[d.camera].vi, VV_CAMS[d.camera].en)}</span></div>` : ''}
@@ -2780,7 +2819,9 @@ function rollSide(p, el){
     <div class="vv-msg" id="shareState"></div>
     <form class="share-form" id="shareForm" novalidate ${choice === 'share' && !shared ? '' : 'hidden'}>
       <div class="vv-fld"><label for="sTitle">${T('Tên bức ảnh', 'Photo title')}</label><input id="sTitle" maxlength="60" placeholder="${LL('VD: Buổi sáng ở Tả Van', 'e.g. Morning in Tả Van')}"></div>
-      <div class="vv-fld"><label for="sPlace">${T('Địa điểm', 'Location')}</label><input id="sPlace" maxlength="60" list="vvPlaces"><datalist id="vvPlaces">${places}</datalist></div>
+      <div class="vv-fld vv-place"><label for="sPlace">${T('Địa điểm', 'Location')}</label><div class="pl-box"><input id="sPlace" maxlength="80" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sPlaceList" placeholder="${LL('Gõ để tìm trên bản đồ, VD: Bản Cát Cát', 'Type to search the map, e.g. Cat Cat village')}"><ul class="place-list" id="sPlaceList" role="listbox" hidden></ul></div>
+        <div class="place-pin" id="sPin" hidden></div>
+        <details class="place-paste"><summary>${T('Hoặc dán link Google Maps', 'Or paste a Google Maps link')}</summary><input id="sMapUrl" inputmode="url" placeholder="https://maps.app.goo.gl/..."><div class="vv-hint" id="sMapHint"></div></details></div>
       <div class="vv-fld"><label for="sAuthor">${T('Người chụp (tên hiển thị)', 'Taken by (display name)')}</label><input id="sAuthor" maxlength="40" value="${vvEsc(man.guest || '')}"></div>
       <div class="vv-fld"><label for="sCap">${T('Cảm nghĩ của bạn về khoảnh khắc này', 'Your thoughts on this moment')}</label><textarea id="sCap" maxlength="300"></textarea></div>
       <label class="vv-check"><input type="checkbox" id="sOk"><span>${T('Tôi đồng ý đăng ảnh này công khai trên web của vivuphieudu, và những người xuất hiện trong ảnh đều đã đồng ý.', 'I agree to publish this photo on the vivuphieudu website, and everyone in the photo has agreed.')}</span></label>
@@ -2796,6 +2837,52 @@ function rollSide(p, el){
     else state.textContent = '';
   };
   showState();
+  /* ô địa điểm: gợi ý điểm trong tour ngay, rồi kết quả bản đồ */
+  const pIn = el.querySelector('#sPlace'), pList = el.querySelector('#sPlaceList'), pPin = el.querySelector('#sPin'), pUrl = el.querySelector('#sMapUrl'), pHint = el.querySelector('#sMapHint');
+  let pick = null, pTimer = 0, pSeq = 0, pItems = [], pAct = -1;
+  const showPin = () => {
+    pPin.hidden = !pick;
+    if (pick) pPin.innerHTML = `${ICON_PIN}<span>${T('Đã ghim trên bản đồ', 'Pinned on the map')}: <a class="vv-link" href="${vvEsc(mapUrl(pick.name, pick))}" target="_blank" rel="noopener">${T('kiểm tra', 'check')}</a></span><button type="button" class="vv-link" data-unpin>${T('Bỏ ghim', 'Unpin')}</button>`;
+  };
+  const closeList = () => { pList.hidden = true; pIn.setAttribute('aria-expanded', 'false'); pAct = -1 };
+  const drawList = (tour, map, state) => {
+    pItems = [...tour.map(n => ({ name: n, tour: true })), ...map];
+    const head = t => `<li class="pl-head" role="presentation">${t}</li>`;
+    pList.innerHTML = (tour.length ? head(T('Điểm trong tour', 'Tour stops')) + tour.map((n, i) => `<li role="option" id="pl${i}" data-i="${i}">${vvEsc(n)}</li>`).join('') : '')
+      + (map.length ? head(T('Trên bản đồ', 'On the map')) + map.map((m, j) => `<li role="option" id="pl${tour.length + j}" data-i="${tour.length + j}">${vvEsc(m.name)}<small>${vvEsc(m.addr)}</small></li>`).join('') : '')
+      + (state ? `<li class="pl-state" role="presentation">${state}</li>` : '');
+    const open = !!(pItems.length || state); pList.hidden = !open; pIn.setAttribute('aria-expanded', open);
+  };
+  const choose = i => {
+    const it = pItems[i]; if (!it) return;
+    pIn.value = it.name; pick = it.tour ? null : { name: it.name, lat: it.lat, lng: it.lng }; showPin(); closeList();
+  };
+  pIn.addEventListener('input', () => {
+    pick = null; showPin();
+    const q = pIn.value.trim(), nq = vvNorm(q);
+    const tour = placeNames().filter(n => !nq || vvNorm(n).includes(nq)).slice(0, 5);
+    clearTimeout(pTimer);
+    if (q.length < 3){ drawList(tour, [], ''); return }
+    drawList(tour, [], T('Đang tìm trên bản đồ...', 'Searching the map...'));
+    const seq = ++pSeq;
+    pTimer = setTimeout(async () => {
+      try{
+        const map = await searchPlaces(q); if (seq !== pSeq) return;
+        drawList(tour, map, map.length ? '' : T('Không thấy trên bản đồ. Bạn vẫn có thể giữ tên vừa gõ, hoặc dán link Google Maps bên dưới.', 'Not found on the map. Keep what you typed, or paste a Google Maps link below.'));
+      }catch(err){ if (seq === pSeq) drawList(tour, [], T('Chưa tìm được trên bản đồ lúc này. Bạn vẫn có thể giữ tên vừa gõ.', 'Map search is unavailable right now. You can keep what you typed.')) }
+    }, 550);
+  });
+  pIn.addEventListener('focus', () => { if (!pIn.value.trim()) drawList(placeNames().slice(0, 6), [], '') });
+  pIn.addEventListener('keydown', e => {
+    const opts = [...pList.querySelectorAll('[role=option]')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if (!opts.length) return; e.preventDefault(); pAct = (pAct + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle('on', k === pAct)); pIn.setAttribute('aria-activedescendant', opts[pAct].id); opts[pAct].scrollIntoView({ block: 'nearest' }) }
+    else if (e.key === 'Enter' && !pList.hidden && pAct >= 0){ e.preventDefault(); choose(+opts[pAct].dataset.i) }
+    else if (e.key === 'Escape') closeList();
+  });
+  pList.addEventListener('mousedown', e => { const li = e.target.closest('[role=option]'); if (li){ e.preventDefault(); choose(+li.dataset.i) } });
+  pIn.addEventListener('blur', () => setTimeout(closeList, 120));
+  pPin.addEventListener('click', e => { if (e.target.closest('[data-unpin]')){ pick = null; showPin(); pIn.focus() } });
+  pUrl.addEventListener('input', () => { const v = pUrl.value.trim(); pHint.className = 'vv-hint' + (v && !MAPS_OK.test(v) ? ' bad' : ''); pHint.innerHTML = !v ? '' : MAPS_OK.test(v) ? T('Đã nhận link, bấm vào địa điểm sẽ mở đúng link này.', 'Link saved: the location will open this link.') : T('Link cần là link Google Maps (google.com/maps hoặc maps.app.goo.gl).', 'Please use a Google Maps link (google.com/maps or maps.app.goo.gl).') });
   el.querySelectorAll('.vseg button').forEach(b => b.onclick = () => {
     if (FILM.shared[p.n]) return;
     FILM.choice[p.n] = b.dataset.c;
@@ -2810,11 +2897,13 @@ function rollSide(p, el){
     msg.className = 'vv-msg bad';
     if (!title) return msg.textContent = LL('Đặt một cái tên cho bức ảnh nhé.', 'Please give the photo a title.');
     if (!author) return msg.textContent = LL('Nhập tên người chụp.', 'Please enter who took it.');
+    if (pUrl.value.trim() && !MAPS_OK.test(pUrl.value.trim())) return msg.textContent = LL('Link bản đồ chưa đúng, hãy dán link Google Maps hoặc xóa đi.', 'The map link is not a Google Maps link. Fix it or clear it.');
     if (!el.querySelector('#sOk').checked) return msg.textContent = LL('Cần tick đồng ý trước khi đăng.', 'Please tick the consent box first.');
     btn.disabled = true; msg.className = 'vv-msg'; msg.textContent = LL('Đang đăng...', 'Posting...');
     try{
       const res = await wixInsert('Archive', { title, filmId: FILM.id, photoNo: p.n, file: p.f, key: p.k, w: p.w, h: p.h,
         location: el.querySelector('#sPlace').value.trim(), author, month: man.month || '', tour: man.tour || '',
+        lat: pick ? pick.lat : null, lng: pick ? pick.lng : null, mapUrl: MAPS_OK.test(pUrl.value.trim()) ? pUrl.value.trim() : '',
         caption: el.querySelector('#sCap').value.trim(), camera: man.cam || '', hidden: false, lang: document.documentElement.dataset.lang || 'vi' });
       const id = res.dataItem.id; FILM.shared[p.n] = id; markShared();
       el.querySelector('#shareForm').hidden = true; showState();
